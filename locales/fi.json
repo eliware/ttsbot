@@ -1,3 +1,3 @@
 {
-  "help": "Komennot: join, channel, voice, skip, stop. Linkitettyyn kanavaan lähetetyt viestit luetaan ääneen."
+  "help": "Komennot: `/join`, `/leave`, `/voice`, `/skip`, `/stop`. Linkitettyyn kanavaan lähetetyt viestit luetaan ääneen."
 }

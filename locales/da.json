@@ -1,3 +1,3 @@
 {
-  "help": "Kommandoer: join, channel, voice, skip, stop. Opslag i den tilknyttede kanal bruger stemmen."
+  "help": "Kommandoer: `/join`, `/leave`, `/voice`, `/skip`, `/stop`. Opslag i den tilknyttede kanal bruger stemmen."
 }

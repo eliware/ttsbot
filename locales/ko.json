@@ -1,3 +1,3 @@
 {
-  "help": "명령어: join, channel, voice, skip, stop. 연결된 채널의 게시물은 voice를 사용합니다."
+  "help": "명령어: `/join`, `/leave`, `/voice`, `/skip`, `/stop`. 연결된 채널의 게시물은 voice를 사용합니다."
 }

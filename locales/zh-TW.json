@@ -1,3 +1,3 @@
 {
-  "help": "指令：join、channel、voice、skip、stop。連結頻道中的貼文會使用語音。"
+  "help": "指令： `/join`, `/leave`, `/voice`, `/skip`, `/stop`。 連結頻道中的貼文會使用語音。"
 }

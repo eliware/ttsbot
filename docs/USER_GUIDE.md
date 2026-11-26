@@ -30,7 +30,7 @@ Copy `.env.example` to `.env`. Set the required values and adjust optional value
 | `DISCORD_TOKEN`        | Yes      | None        | Secret bot token.                                                                   |
 | `OPENAI_API_KEY`       | Yes      | None        | Secret OpenAI API key.                                                              |
 | `HEALTH_PORT`          | No       | `3040`      | Port for the health and readiness endpoints.                                        |
-| `HEALTH_HOST`          | No       | `127.0.0.1` | Address for the health server. Docker uses `0.0.0.0` inside its container.          |
+| `HEALTH_HOST`          | No       | `127.0.0.1` | Address for the health server. Non-loopback values work only in the Docker image.   |
 | `TTS_JITTER_BUFFER_MS` | No       | `200`       | Audio prebuffer in milliseconds, from 0 through 1000.                               |
 | `LOG_LEVEL`            | No       | `info`      | Logging level. Use `error`, `warn`, `info`, `http`, `verbose`, `debug`, or `silly`. |
 
@@ -38,7 +38,7 @@ The bot exits before startup when a required value is missing. The application I
 
 Set `LOG_LEVEL` to change logging output. An unsupported value keeps the default level. Debug records include channel, user, queue, request, and timing identifiers. The default level hides these records.
 
-The port parser reads the leading integer. It uses `3040` when the value has no integer prefix. Node assigns an available port when `HEALTH_PORT=0`.
+The port parser accepts a full decimal port from `0` to `65535`. It uses `3040` when the value is invalid. Node assigns an available port when `HEALTH_PORT=0`.
 
 The jitter parser reads the leading integer. It limits negative values to 0 and values above 1000 to 1000. Values without an integer prefix become 0. An empty value uses 200.
 
@@ -94,7 +94,7 @@ Each server stores a voice selection for each user. The bot keeps selections in 
 
 Before each OpenAI request, ttsbot applies the word replacements in `replacements.json`. Each record has `search` and `replace` strings. The bot matches complete words without regard to letter case. The bot applies rules in listed order, and later rules can match text that earlier rules add.
 
-The bot does not expand the `kms` or `kys` abbreviations. Keep valid JSON in that file. The bot loads the list when first needed and caches it until startup.
+The bot does not expand the `ash`, `kms`, or `kys` terms. Keep valid JSON in that file. The bot loads the list when first needed and caches it until startup.
 
 The bot requests PCM audio from OpenAI. It processes the returned audio as 24 kHz mono input and resamples it to 48 kHz stereo PCM for Discord playback. It retries HTTP 429 and server errors no more than three times, with 250 ms and 500 ms delays. The jitter buffer holds audio until it has buffered the configured number of milliseconds. Set `TTS_JITTER_BUFFER_MS=0` to disable that prebuffer.
 
@@ -124,7 +124,7 @@ Create a local `.env` file with the required settings. Then start the container:
 docker run --rm --name ttsbot --env-file .env -p 127.0.0.1:3040:3040 ttsbot:local
 ```
 
-If `HEALTH_PORT` differs from `3040`, map a host port to the configured container port. For example, run `docker run --rm --name ttsbot --env-file .env -e HEALTH_PORT=9090 -p 127.0.0.1:3040:9090 ttsbot:local`. The container exposes port `3040` by default and runs as the `node` user. The image includes production dependencies and runtime files.
+The Docker image binds the health server to all container interfaces. Publish the port on a loopback host address to limit access. If `HEALTH_PORT` differs from `3040`, map a host port to the configured container port. For example, run `docker run --rm --name ttsbot --env-file .env -e HEALTH_PORT=9090 -p 127.0.0.1:3040:9090 ttsbot:local`. The container exposes port `3040` by default and runs as the `node` user. The image includes production dependencies and runtime files.
 
 The GHCR package is public, so anyone can pull its published images. The workflow builds on an Ubuntu GitHub runner without a platform matrix. Check the image manifest for its supported architecture. The workflow publishes a version tag that matches `package.json` after validation. Publication does not deploy the image. Record the SHA-256 image digest before deployment.
 

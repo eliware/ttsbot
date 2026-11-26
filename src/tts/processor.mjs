@@ -37,7 +37,7 @@ function createQueueProcessor({
       }
     };
     const processing = Promise.resolve().then(process);
-    return trackQueueRecovery({ processing, state, guildId, processQueue, log });
+    return trackQueueRecovery({ processing, state, guildId, processQueue, log, generation });
   };
 }
 

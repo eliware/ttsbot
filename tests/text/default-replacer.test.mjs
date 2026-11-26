@@ -9,3 +9,7 @@ test("uses the configured replacement file", async () => {
 test("keeps common self-harm abbreviations unchanged", async () => {
   await expect(replaceText("kys! kms.")).resolves.toBe("kys! kms.");
 });
+
+test("keeps voice names unchanged", async () => {
+  await expect(replaceText("ash")).resolves.toBe("ash");
+});

@@ -9,7 +9,7 @@
 
 ### Fixed
 
-- Keep common self-harm abbreviations unchanged during text-to-voice replacement.
+- Keep voice names and common self-harm abbreviations unchanged during text-to-voice replacement.
 
 ## 15.1.2 — 2026-11-12
 

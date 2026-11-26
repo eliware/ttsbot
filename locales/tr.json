@@ -1,3 +1,3 @@
 {
-  "help": "Komutlar: join, channel, voice, skip, stop. Bağlantılı kanaldaki gönderiler sesli olarak okunur."
+  "help": "Komutlar: `/join`, `/leave`, `/voice`, `/skip`, `/stop`. Bağlantılı kanaldaki gönderiler sesli olarak okunur."
 }

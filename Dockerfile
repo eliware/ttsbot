@@ -3,7 +3,8 @@ FROM ghcr.io/eliware/centos10-node26:latest
 
 ENV NODE_ENV=production \
     HEALTH_PORT=3040 \
-    HEALTH_HOST=0.0.0.0
+    HEALTH_HOST=0.0.0.0 \
+    HEALTH_DOCKER=true
 
 USER root
 WORKDIR /opt/ttsbot

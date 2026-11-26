@@ -1,3 +1,3 @@
 {
-  "help": "Naredbe: join, channel, voice, skip, stop. Objave u povezanom kanalu koriste glas."
+  "help": "Naredbe: `/join`, `/leave`, `/voice`, `/skip`, `/stop`. Objave u povezanom kanalu koriste glas."
 }
