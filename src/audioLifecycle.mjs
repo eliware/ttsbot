@@ -14,12 +14,7 @@ function cleanupCurrent(current, { responseBody, abort = true } = {}) {
   try {
     current.jitterBuffer?.destroy?.();
   } catch {}
-  if (responseBody !== current.source) {
-    try {
-      responseBody?.destroy?.();
-    } catch {}
-    if (typeof responseBody?.destroy !== "function") cancelResponseBody(responseBody);
-  }
+  if (responseBody !== current.source) cancelResponseBody(responseBody);
 }
 
 export default cleanupCurrent;

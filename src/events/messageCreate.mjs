@@ -6,8 +6,7 @@ import createVoiceAssigner from "../tts/voice/assignment.mjs";
 import __moduleDefault4 from "../discord/message/content.mjs";
 const normalizeMessageContent = __moduleDefault4;
 import isAllowedMessageContent from "../discord/message/content-policy.mjs";
-import __moduleDefault5 from "../discord/message/voice.mjs";
-const assignMessageVoice = __moduleDefault5;
+import handleVoiceAssignmentFailure from "../discord/message/assignment-fallback.mjs";
 import __moduleDefault6 from "../discord/message/queue.mjs";
 const enqueueMessageForSpeech = __moduleDefault6;
 
@@ -23,7 +22,7 @@ export default async function ({ log }, message) {
   const content = normalizeMessageContent(message.content);
   if (!isAllowedMessageContent(content)) return;
   const userId = message.author.id;
-  await assignMessageVoice({
+  await handleVoiceAssignmentFailure({
     assignVoice: createVoiceAssigner(),
     guildId: message.guildId,
     userId,
