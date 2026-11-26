@@ -21,6 +21,20 @@ describe("voice assignment", () => {
     expect(saveSettings).toHaveBeenCalledTimes(1);
   });
 
+  test("balances against saved preferences from current users", async () => {
+    const assignVoice = createVoiceAssigner({
+      hasSettings: async () => false,
+      loadSettings: async () => ({}),
+      saveSettings: async () => {},
+      getVoiceAssignments: async () => ({ existing: "a" }),
+      voices: ["a", "b"],
+      random: () => 0,
+    });
+    const state = {};
+    await assignVoice("guild", "new-user", state);
+    expect(state.assignedVoices["new-user"]).toBe("b");
+  });
+
   test("keeps saved settings and skips repeated allocation", async () => {
     const hasSettings = jest.fn(async () => true);
     const saveSettings = jest.fn();

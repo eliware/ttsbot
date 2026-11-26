@@ -16,5 +16,14 @@ async function userHasSettings(guildId, userId) {
   return settings.has(key(guildId, userId));
 }
 
-Object.assign(loadUserSettings, { saveUserSettings, userHasSettings });
+async function getGuildVoiceAssignments(guildId) {
+  const prefix = `${guildId}:`;
+  return Object.fromEntries(
+    [...settings]
+      .filter(([settingsKey]) => settingsKey.startsWith(prefix))
+      .map(([settingsKey, value]) => [settingsKey.slice(prefix.length), value.voice || "coral"]),
+  );
+}
+
+Object.assign(loadUserSettings, { saveUserSettings, userHasSettings, getGuildVoiceAssignments });
 export default loadUserSettings;

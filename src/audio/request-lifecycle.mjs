@@ -44,27 +44,32 @@ async function executeSpeechRequest({
     openAIRetryDelay: retryDelay,
     sleep,
   });
-  observeSpeechResponse({
-    result,
-    metrics: requestState.metrics,
-    now,
-    receivedAt,
-    guildId,
-    userId,
-    log,
-  });
-  const audio = validateSpeechResponse({
-    result,
-    signal: requestState.signal,
-    guildId,
-    userId,
-    log,
-  });
-  if (!audio) {
+  try {
+    observeSpeechResponse({
+      result,
+      metrics: requestState.metrics,
+      now,
+      receivedAt,
+      guildId,
+      userId,
+      log,
+    });
+    const audio = validateSpeechResponse({
+      result,
+      signal: requestState.signal,
+      guildId,
+      userId,
+      log,
+    });
+    if (!audio) {
+      requestState.clear();
+      return null;
+    }
+    return { audio, current: requestState.current, metrics: requestState.metrics };
+  } catch (error) {
     requestState.clear();
-    return null;
+    throw error;
   }
-  return { audio, current: requestState.current, metrics: requestState.metrics };
 }
 
 export default executeSpeechRequest;

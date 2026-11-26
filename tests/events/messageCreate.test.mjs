@@ -3,6 +3,7 @@ import { afterEach, describe, expect, jest, test } from "@jest/globals";
 const hasSettings = jest.fn();
 const loadSettings = jest.fn();
 const saveSettings = jest.fn();
+const getGuildVoiceAssignments = jest.fn(async () => ({}));
 const ensureGuildState = jest.fn();
 const enqueueSpeech = jest.fn();
 
@@ -10,9 +11,11 @@ jest.unstable_mockModule("../../src/settings.mjs", () => ({
   default: Object.assign(loadSettings, {
     userHasSettings: hasSettings,
     saveUserSettings: saveSettings,
+    getGuildVoiceAssignments,
   }),
   userHasSettings: hasSettings,
   saveUserSettings: saveSettings,
+  getGuildVoiceAssignments,
 }));
 jest.unstable_mockModule("../../src/tts/state.mjs", () => ({
   default: ensureGuildState,

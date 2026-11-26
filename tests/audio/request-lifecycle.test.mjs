@@ -80,3 +80,29 @@ test("preserves newer request state when an older request fails", async () => {
   expect(result).toBeNull();
   expect(state.current).toBe(newerRequest);
 });
+
+test("clears its request state when response observation fails", async () => {
+  const state = {};
+  const error = new Error("clock failed");
+  const now = jest
+    .fn()
+    .mockReturnValueOnce(10)
+    .mockImplementation(() => {
+      throw error;
+    });
+  await expect(
+    executeSpeechRequest({
+      state,
+      client: { audio: { speech: { create: async () => ({ body: {} }) } } },
+      inputText: "hello",
+      voice: "coral",
+      receivedAt: 5,
+      guildId: "g",
+      userId: "u",
+      log: { debug: jest.fn(), error: jest.fn(), warn: jest.fn() },
+      now,
+      sleep: async () => {},
+    }),
+  ).rejects.toBe(error);
+  expect(state.current).toBeNull();
+});

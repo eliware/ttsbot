@@ -38,3 +38,11 @@ test.each([{ aborted: true }, { failed: true }])("skips failed response results"
   expect(metrics.responseReceivedAt).toBeUndefined();
   expect(log.debug).not.toHaveBeenCalled();
 });
+
+test("ignores a missing request result", () => {
+  const metrics = { requestStartedAt: 10 };
+  const log = { debug: jest.fn() };
+  observeSpeechResponse({ result: null, metrics, now: jest.fn(), log });
+  expect(metrics.responseReceivedAt).toBeUndefined();
+  expect(log.debug).not.toHaveBeenCalled();
+});

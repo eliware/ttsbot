@@ -75,7 +75,7 @@ Read [command descriptions](docs/USER_GUIDE.md#use-slash-commands) for behavior 
 
 ## Events
 
-The bot handles Discord client readiness, slash command interactions, and server messages. It ignores bot messages and messages outside the linked text channel.
+The bot handles Discord client readiness, slash command interactions, and server messages. It ignores bot messages, messages outside the linked text channel, and messages longer than 2,000 characters.
 
 ## Intents and permissions
 
