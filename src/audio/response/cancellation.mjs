@@ -1,5 +1,4 @@
-import __moduleDefault28 from "../../audioLifecycle.mjs";
-const cancelResponseBody = __moduleDefault28.cancelResponseBody;
+import cancelResponseBody from "./body-cancellation.mjs";
 
 function cancelAbortedSpeechResponse({ response, signal, guildId, userId, log }) {
   if (!signal?.aborted) return false;

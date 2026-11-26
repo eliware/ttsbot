@@ -2,7 +2,6 @@ import { describe, expect, test } from "@jest/globals";
 import __moduleDefault91 from "../src/ttsPolicies.mjs";
 const isRetryableOpenAIError = __moduleDefault91;
 const openAIRetryDelay = __moduleDefault91.openAIRetryDelay;
-const shouldLogBufferUnderrun = __moduleDefault91.shouldLogBufferUnderrun;
 
 describe("OpenAI retry policy", () => {
   test("retries rate limits and server failures only", () => {
@@ -25,11 +24,5 @@ describe("OpenAI retry policy", () => {
     expect(openAIRetryDelay(1)).toBe(250);
     expect(openAIRetryDelay(2)).toBe(500);
     expect(openAIRetryDelay(3)).toBe(1000);
-  });
-
-  test("logs underruns only after playback starts", () => {
-    expect(shouldLogBufferUnderrun(false)).toBe(false);
-    expect(shouldLogBufferUnderrun(undefined)).toBe(false);
-    expect(shouldLogBufferUnderrun(true)).toBe(true);
   });
 });

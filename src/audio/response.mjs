@@ -1,8 +1,7 @@
 import __moduleDefault32 from "./stream/converter.mjs";
 const toNodeReadable = __moduleDefault32;
 import observeSpeechResponse from "./response/observer.mjs";
-import __moduleDefault34 from "../audioLifecycle.mjs";
-const cancelResponseBody = __moduleDefault34.cancelResponseBody;
+import cancelResponseBody from "./response/body-cancellation.mjs";
 import __moduleDefault35 from "./response/cancellation.mjs";
 const cancelAbortedSpeechResponse = __moduleDefault35;
 import { log as defaultLog } from "@eliware/common";

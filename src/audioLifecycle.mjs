@@ -22,12 +22,5 @@ function cleanupCurrent(current, { responseBody, abort = true } = {}) {
   }
 }
 
-function cancelResponseBody(responseBody) {
-  try {
-    if (typeof responseBody?.destroy === "function") responseBody.destroy();
-    else responseBody?.cancel?.()?.catch?.(() => {});
-  } catch {}
-}
-
-Object.assign(cleanupCurrent, { cancelResponseBody });
 export default cleanupCurrent;
+import cancelResponseBody from "./audio/response/body-cancellation.mjs";

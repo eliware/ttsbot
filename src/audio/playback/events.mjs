@@ -1,5 +1,4 @@
-import __moduleDefault10 from "../../ttsPolicies.mjs";
-const shouldLogBufferUnderrun = __moduleDefault10.shouldLogBufferUnderrun;
+import shouldLogBufferUnderrun from "./underrun-policy.mjs";
 import __moduleDefault11 from "../stream/errors.mjs";
 const attachAudioStreamErrorHandlers = __moduleDefault11;
 import __moduleDefault12 from "../stream/metrics.mjs";

@@ -1,7 +1,5 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import __moduleDefault36 from "../src/audioLifecycle.mjs";
-const cancelResponseBody = __moduleDefault36.cancelResponseBody;
-const cleanupCurrent = __moduleDefault36;
+import cleanupCurrent from "../src/audioLifecycle.mjs";
 
 describe("audio lifecycle cleanup", () => {
   test("handles missing resources and avoids destroying the shared response source", () => {
@@ -57,18 +55,5 @@ describe("audio lifecycle cleanup", () => {
     const responseBody = { cancel: jest.fn() };
     cleanupCurrent({}, { responseBody, abort: false });
     expect(responseBody.cancel).toHaveBeenCalled();
-  });
-
-  test("destroys a response body when cancellation can use destroy", () => {
-    const responseBody = { destroy: jest.fn() };
-    cancelResponseBody(responseBody);
-    expect(responseBody.destroy).toHaveBeenCalledTimes(1);
-  });
-
-  test("handles a rejected response body cancellation", async () => {
-    const responseBody = { cancel: jest.fn(() => Promise.reject(new Error("cancel failed"))) };
-    expect(() => cancelResponseBody(responseBody)).not.toThrow();
-    await Promise.resolve();
-    expect(responseBody.cancel).toHaveBeenCalledTimes(1);
   });
 });

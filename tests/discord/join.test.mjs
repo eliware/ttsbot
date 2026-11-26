@@ -1,8 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
 import __moduleDefault53 from "../../src/discord/join.mjs";
 const createJoinAction = __moduleDefault53;
-import __moduleDefault54 from "../../src/discord/leave.mjs";
-const createLeaveAction = __moduleDefault54;
 
 const makeInteraction = () => ({
   guildId: "guild",
@@ -133,21 +131,5 @@ describe("voice connection actions", () => {
     expect(interaction.editReply).toHaveBeenCalledWith({
       content: "Failed to connect to the voice channel. Please try /join again.",
     });
-  });
-
-  test("leaves a connection and clears guild state", async () => {
-    const { connection, state, stopAndClear } = setup({ connected: null });
-    state.connection = connection;
-    state.linkedTextChannelId = "text";
-    await createLeaveAction({
-      log: { debug: jest.fn(), error: jest.fn() },
-      getConnection: () => connection,
-      getGuildState: () => state,
-      stopAndClear,
-    })(makeInteraction());
-    expect(stopAndClear).toHaveBeenCalledWith("guild");
-    expect(state.player.stop).toHaveBeenCalledWith(true);
-    expect(connection.destroy).toHaveBeenCalled();
-    expect(state).toMatchObject({ connection: null, linkedTextChannelId: null, queue: [] });
   });
 });

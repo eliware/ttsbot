@@ -6,9 +6,5 @@ function openAIRetryDelay(attempt) {
   return 250 * 2 ** (attempt - 1);
 }
 
-function shouldLogBufferUnderrun(playbackStarted) {
-  return playbackStarted === true;
-}
-
-Object.assign(isRetryableOpenAIError, { openAIRetryDelay, shouldLogBufferUnderrun });
+Object.assign(isRetryableOpenAIError, { openAIRetryDelay });
 export default isRetryableOpenAIError;

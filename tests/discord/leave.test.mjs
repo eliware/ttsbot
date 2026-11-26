@@ -2,6 +2,37 @@ import { expect, jest, test } from "@jest/globals";
 import __moduleDefault55 from "../../src/discord/leave.mjs";
 const createLeaveAction = __moduleDefault55;
 
+test("leaves a connection and clears guild state", async () => {
+  const connection = { destroy: jest.fn() };
+  const state = {
+    connection,
+    linkedTextChannelId: "text",
+    player: { stop: jest.fn() },
+    queue: ["queued"],
+  };
+  const stopAndClear = jest.fn(async () => {
+    state.queue = [];
+    state.player.stop(true);
+  });
+  const interaction = {
+    guildId: "guild",
+    user: { id: "user" },
+    reply: jest.fn(async () => {}),
+  };
+
+  await createLeaveAction({
+    log: { debug: jest.fn(), error: jest.fn() },
+    getConnection: () => connection,
+    getGuildState: () => state,
+    stopAndClear,
+  })(interaction);
+
+  expect(stopAndClear).toHaveBeenCalledWith("guild");
+  expect(state.player.stop).toHaveBeenCalledWith(true);
+  expect(connection.destroy).toHaveBeenCalled();
+  expect(state).toMatchObject({ connection: null, linkedTextChannelId: null, queue: [] });
+});
+
 test("reports when there is no voice connection", async () => {
   const interaction = { guildId: "g", user: { id: "u" }, reply: jest.fn() };
   const leave = createLeaveAction({
