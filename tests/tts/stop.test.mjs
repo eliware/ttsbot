@@ -58,3 +58,29 @@ describe("stop action", () => {
     expect(current.controller.abort).toHaveBeenCalled();
   });
 });
+
+test("finishes cleanup when error logging throws", async () => {
+  const error = new Error("player stop failed");
+  const state = {
+    queue: [{ text: "queued" }],
+    current: null,
+    player: {
+      state: { status: "playing" },
+      stop: () => {
+        throw error;
+      },
+    },
+  };
+  const log = {
+    debug: jest.fn(),
+    error: () => {
+      throw new Error("logger failed");
+    },
+  };
+
+  await expect(
+    createStopAction({ getGuildState: () => state, log })("guild"),
+  ).resolves.toBeUndefined();
+  expect(state.queue).toEqual([]);
+  expect(state.stopping).toBe(false);
+});

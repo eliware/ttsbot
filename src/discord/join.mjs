@@ -63,10 +63,10 @@ function createJoinAction({
       guildId,
       adapterCreator: voiceChannel.guild.voiceAdapterCreator,
     });
-    setGuildVoiceConnection(state, connection, interaction.channelId);
-    ensureAssignmentState(state);
-    connection.subscribe(state.player);
     try {
+      setGuildVoiceConnection(state, connection, interaction.channelId);
+      ensureAssignmentState(state);
+      connection.subscribe(state.player);
       await waitForState(connection, connectionStatus.Ready, 15_000);
       log.debug("Discord voice channel ready", { guildId, channelId: voiceChannel.id });
       await interaction.editReply({

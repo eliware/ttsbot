@@ -5,10 +5,16 @@ import __moduleDefault97 from "./player-control.mjs";
 const stopGuildPlayer = __moduleDefault97;
 import applyQueueStopPolicy from "./queue/stop-policy.mjs";
 
+function safeLog(log, method, ...values) {
+  try {
+    log[method](...values);
+  } catch {}
+}
+
 function createStopAction({ getGuildState = ensureGuildState, log = defaultLog } = {}) {
   return async function stopAndClear(guildId) {
     const state = getGuildState(guildId);
-    log.debug("Stopping and clearing TTS", {
+    safeLog(log, "debug", "Stopping and clearing TTS", {
       guildId,
       queueLength: state.queue.length,
       hasCurrent: Boolean(state.current),
@@ -20,13 +26,13 @@ function createStopAction({ getGuildState = ensureGuildState, log = defaultLog }
       try {
         stopGuildPlayer(state);
       } catch (error) {
-        log.error("Failed to stop current TTS player", error);
+        safeLog(log, "error", "Failed to stop current TTS player", error);
       }
       while (state.processing) {
         try {
           await state.processing;
         } catch (error) {
-          log.error("Queue processing failed during stop", error);
+          safeLog(log, "error", "Queue processing failed during stop", error);
         }
       }
     } finally {

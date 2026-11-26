@@ -133,3 +133,19 @@ describe("voice connection actions", () => {
     });
   });
 });
+
+test("cleans up when subscribing to the player throws", async () => {
+  const { join, connection, state } = setup();
+  const error = new Error("subscribe failed");
+  connection.subscribe.mockImplementation(() => {
+    throw error;
+  });
+  const interaction = makeInteraction();
+
+  await join(interaction);
+  expect(connection.destroy).toHaveBeenCalled();
+  expect(state).toMatchObject({ connection: null, linkedTextChannelId: null });
+  expect(interaction.editReply).toHaveBeenCalledWith({
+    content: "Failed to connect to the voice channel. Please try /join again.",
+  });
+});
