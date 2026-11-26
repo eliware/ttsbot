@@ -151,21 +151,6 @@ describe("Discord application lifecycle", () => {
     expect(harness.states.get("guild-1").connection).toBeNull();
   });
 
-  test("cleans up the health server when Discord startup fails", async () => {
-    const startupError = new Error("Discord startup failed");
-    const harness = createHarness({
-      startDiscordClient: jest.fn(async () => {
-        throw startupError;
-      }),
-    });
-
-    await expect(startDiscordApplication(harness.dependencies)).rejects.toBe(startupError);
-
-    expect(harness.health.setReady).toHaveBeenCalledWith(false);
-    expect(harness.health.stop).toHaveBeenCalledTimes(1);
-    expect(harness.discordShutdownMock).not.toHaveBeenCalled();
-  });
-
   test("waits for startup before handling a signal", async () => {
     let resolveClient;
     let signalReady;
@@ -196,14 +181,25 @@ describe("Discord application lifecycle", () => {
     expect(harness.discordShutdownMock).toHaveBeenCalledTimes(1);
   });
 
-  test("propagates health server startup errors before registering signals", async () => {
-    const startupError = new Error("health startup failed");
+  test.each([
+    ["health", "health startup failed"],
+    ["Discord", "Discord startup failed"],
+  ])("handles %s startup failure", async (stage, message) => {
+    const startupError = new Error(message);
     const harness = createHarness();
-    harness.dependencies.startHealthServer.mockRejectedValue(startupError);
+    if (stage === "health") harness.dependencies.startHealthServer.mockRejectedValue(startupError);
+    else harness.dependencies.startDiscordClient.mockRejectedValue(startupError);
 
     await expect(startDiscordApplication(harness.dependencies)).rejects.toBe(startupError);
 
-    expect(harness.dependencies.registerSignals).not.toHaveBeenCalled();
-    expect(harness.dependencies.startDiscordClient).not.toHaveBeenCalled();
+    if (stage === "health") {
+      expect(harness.dependencies.registerSignals).not.toHaveBeenCalled();
+      expect(harness.dependencies.startDiscordClient).not.toHaveBeenCalled();
+      expect(harness.health.stop).not.toHaveBeenCalled();
+    } else {
+      expect(harness.health.setReady).toHaveBeenCalledWith(false);
+      expect(harness.health.stop).toHaveBeenCalledTimes(1);
+      expect(harness.discordShutdownMock).not.toHaveBeenCalled();
+    }
   });
 });

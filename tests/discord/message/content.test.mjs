@@ -7,10 +7,10 @@ describe("message content normalization", () => {
     expect(normalizeMessageContent("  hello  ")).toBe("hello");
   });
 
-  test("rejects empty and oversized content", () => {
-    expect(normalizeMessageContent("")).toBeNull();
-    expect(normalizeMessageContent("   ")).toBeNull();
-    expect(normalizeMessageContent("x".repeat(2001))).toBeNull();
-    expect(normalizeMessageContent(undefined)).toBeNull();
+  test("trims empty and missing content without applying input policy", () => {
+    expect(normalizeMessageContent("")).toBe("");
+    expect(normalizeMessageContent("   ")).toBe("");
+    expect(normalizeMessageContent("x".repeat(2001))).toHaveLength(2001);
+    expect(normalizeMessageContent(undefined)).toBeUndefined();
   });
 });

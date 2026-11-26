@@ -2,6 +2,7 @@ import __moduleDefault2 from "./application/audio-cleanup.mjs";
 const cleanupGuildAudio = __moduleDefault2;
 import __moduleDefault3 from "./application/shutdown.mjs";
 const createApplicationShutdown = __moduleDefault3;
+import replaceClientShutdown from "./application/client-shutdown.mjs";
 
 async function startDiscordApplication({
   startDiscordClient,
@@ -35,8 +36,7 @@ async function startDiscordApplication({
   try {
     registerSignals({ log, shutdownHook: shutdownApp });
     client = await startDiscordClient();
-    discordShutdown = client.shutdown.bind(client);
-    client.shutdown = shutdownApp;
+    discordShutdown = replaceClientShutdown(client, shutdownApp);
     startupPending = false;
     finishStartup();
     if (isShuttingDown()) {

@@ -1,12 +1,10 @@
 import { Transform } from "node:stream";
 import __moduleDefault67 from "./config/jitter-buffer.mjs";
 const parseJitterBufferMs = __moduleDefault67;
-
-const JITTER_BUFFER_MS = parseJitterBufferMs();
-const PCM_BYTES_PER_SECOND = 48_000 * 2 * 2;
+import calculateJitterBufferTargetBytes from "./audio/jitter-buffer-policy.mjs";
 
 function createJitterBuffer() {
-  const targetBytes = Math.round((PCM_BYTES_PER_SECOND * JITTER_BUFFER_MS) / 1000);
+  const targetBytes = calculateJitterBufferTargetBytes(parseJitterBufferMs());
   let bufferedChunks = [];
   let bufferedBytes = 0;
   let primed = targetBytes === 0;
@@ -34,5 +32,4 @@ function createJitterBuffer() {
   });
 }
 
-Object.assign(createJitterBuffer, { parseJitterBufferMs });
 export default createJitterBuffer;
