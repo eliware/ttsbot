@@ -6,6 +6,7 @@ import __moduleDefault27 from "../ttsPolicies.mjs";
 const isRetryableOpenAIError = __moduleDefault27;
 const openAIRetryDelay = __moduleDefault27.openAIRetryDelay;
 import observeSpeechResponse from "./response/observer.mjs";
+import createSpeechRequestState from "./request/state.mjs";
 
 async function executeSpeechRequest({
   state,
@@ -21,23 +22,21 @@ async function executeSpeechRequest({
   retryDelay = openAIRetryDelay,
   sleep,
 }) {
-  const controller = new AbortController();
-  const current = { controller };
-  state.current = current;
-  const metrics = { receivedAt, requestStartedAt: now() };
-  log.debug("OpenAI TTS request", {
+  const requestState = createSpeechRequestState({
+    state,
+    inputText,
+    voice,
+    receivedAt,
     guildId,
     userId,
-    voice,
-    inputLength: inputText.length,
-    model: "tts-1",
-    responseFormat: "pcm",
+    log,
+    now,
   });
   const result = await requestSpeech({
     client,
     input: inputText,
     voice,
-    signal: controller.signal,
+    signal: requestState.signal,
     guildId,
     userId,
     log,
@@ -45,19 +44,27 @@ async function executeSpeechRequest({
     openAIRetryDelay: retryDelay,
     sleep,
   });
-  observeSpeechResponse({ result, metrics, now, receivedAt, guildId, userId, log });
+  observeSpeechResponse({
+    result,
+    metrics: requestState.metrics,
+    now,
+    receivedAt,
+    guildId,
+    userId,
+    log,
+  });
   const audio = validateSpeechResponse({
     result,
-    signal: controller.signal,
+    signal: requestState.signal,
     guildId,
     userId,
     log,
   });
   if (!audio) {
-    if (state.current === current) state.current = null;
+    requestState.clear();
     return null;
   }
-  return { audio, current, metrics };
+  return { audio, current: requestState.current, metrics: requestState.metrics };
 }
 
 export default executeSpeechRequest;

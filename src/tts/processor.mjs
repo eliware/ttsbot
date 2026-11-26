@@ -6,6 +6,7 @@ const ensureGuildState = __moduleDefault88;
 import __moduleDefault89 from "./playback-failure.mjs";
 const logPlaybackFailure = __moduleDefault89;
 import trackQueueRecovery from "./queue/recovery.mjs";
+import logQueueWait from "./queue/wait-log.mjs";
 
 function createQueueProcessor({
   getGuildState = ensureGuildState,
@@ -24,13 +25,7 @@ function createQueueProcessor({
         (state.queueGeneration ?? 0) === generation
       ) {
         const job = state.queue.shift();
-        log.debug("TTS queue processing", {
-          guildId,
-          remaining: state.queue.length,
-          userId: job.userId,
-          queueWaitMs:
-            job.receivedAt == null ? undefined : Math.round(performance.now() - job.receivedAt),
-        });
+        logQueueWait({ guildId, job, remaining: state.queue.length, log });
         state.playing = true;
         try {
           await playText(guildId, job.text, job.userId, job.userTag, job.receivedAt, state);

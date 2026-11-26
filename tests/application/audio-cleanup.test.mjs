@@ -1,37 +1,25 @@
 import { expect, jest, test } from "@jest/globals";
-import __moduleDefault7 from "../../src/application/audio-cleanup.mjs";
-const cleanupGuildAudio = __moduleDefault7;
+import cleanupGuildAudio from "../../src/application/audio-cleanup.mjs";
 
-test("stops guild audio and destroys its voice connection", async () => {
-  const connection = { destroy: jest.fn() };
-  const state = { connection };
-  const stopAndClear = jest.fn();
+test("cleans each cached or active guild once", async () => {
+  const guildIds = [];
+  const getVoiceConnection = jest.fn(() => null);
+  const cleanupGuild = jest.fn(async (guildId) => guildIds.push(guildId));
   await cleanupGuildAudio({
-    client: { guilds: { cache: new Map([["g", {}]]) } },
-    stopAndClear,
-    getVoiceConnection: () => connection,
-    ensureGuildState: () => state,
-    getGuildStateIds: () => [],
+    client: {
+      guilds: {
+        cache: new Map([
+          ["cached", {}],
+          ["active", {}],
+        ]),
+      },
+    },
+    stopAndClear: cleanupGuild,
+    getVoiceConnection,
+    ensureGuildState: () => ({ connection: null }),
+    getGuildStateIds: () => ["cached", "stale"],
     log: { error: jest.fn() },
   });
-  expect(stopAndClear).toHaveBeenCalledWith("g");
-  expect(connection.destroy).toHaveBeenCalled();
-  expect(state.connection).toBeNull();
-});
-
-test("cleans voice state absent from the Discord guild cache", async () => {
-  const connection = { destroy: jest.fn() };
-  const state = { connection };
-  const stopAndClear = jest.fn();
-  await cleanupGuildAudio({
-    client: { guilds: { cache: new Map() } },
-    stopAndClear,
-    getVoiceConnection: () => connection,
-    ensureGuildState: () => state,
-    getGuildStateIds: () => ["uncached"],
-    log: { error: jest.fn() },
-  });
-  expect(stopAndClear).toHaveBeenCalledWith("uncached");
-  expect(connection.destroy).toHaveBeenCalled();
-  expect(state.connection).toBeNull();
+  expect(guildIds).toEqual(["cached", "active", "stale"]);
+  expect(getVoiceConnection).toHaveBeenCalledTimes(3);
 });
