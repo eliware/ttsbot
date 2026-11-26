@@ -6,8 +6,7 @@ import __moduleDefault22 from "./request-lifecycle.mjs";
 const executeSpeechRequest = __moduleDefault22;
 import __moduleDefault23 from "./playback/events.mjs";
 const waitForPlayback = __moduleDefault23;
-import __moduleDefault24 from "../audioLifecycle.mjs";
-const cleanupCurrent = __moduleDefault24;
+import cleanupPlaybackFailure from "./playback/failure-cleanup.mjs";
 
 function createPlayback(options = {}) {
   const {
@@ -83,8 +82,7 @@ function createPlayback(options = {}) {
         now,
       });
     } catch (error) {
-      cleanupCurrent(current, { responseBody: response.body });
-      if (state.current === current) state.current = null;
+      cleanupPlaybackFailure({ current, state, responseBody: response.body });
       throw error;
     }
   };

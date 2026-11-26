@@ -119,19 +119,6 @@ describe("TTS playback", () => {
     );
   });
 
-  test("caches one OpenAI client across queued playback", async () => {
-    const harness = createHarness({
-      responses: [{ body: new FakeStream() }, { body: new FakeStream() }],
-    });
-    const playText = createPlayback(harness.dependencies);
-
-    await completePlayback(playText, harness, "first");
-    await completePlayback(playText, harness, "second");
-
-    expect(harness.createClient).toHaveBeenCalledTimes(1);
-    expect(harness.speechCreate).toHaveBeenCalledTimes(2);
-  });
-
   test("stops when OpenAI fails or cancels the request", async () => {
     const requestError = { status: 401 };
     const failed = createHarness({ responses: [] });

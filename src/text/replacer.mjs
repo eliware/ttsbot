@@ -1,7 +1,6 @@
 import { log } from "@eliware/common";
-import __moduleDefault81 from "./applicator.mjs";
-const applyReplacements = __moduleDefault81.applyReplacements;
-const normalizeReplacementInput = __moduleDefault81;
+import applyReplacements from "./applicator.mjs";
+import normalizeReplacementInput from "./normalizer.mjs";
 import preserveTextOnReplacementFailure from "./fallback.mjs";
 
 function createTextReplacer({ loadReplacements, logger = log }) {
