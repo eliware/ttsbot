@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import cleanupResponseBody from "../../../../src/audio/response/cleanup/cleanup.mjs";
+import cleanupResponseBody from "../../../src/audio/response/cleanup.mjs";
 
 test("destroys a response body when available", () => {
   const responseBody = { destroy: jest.fn() };

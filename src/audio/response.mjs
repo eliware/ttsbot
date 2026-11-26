@@ -1,6 +1,6 @@
 import __moduleDefault32 from "./stream/converter.mjs";
 const toNodeReadable = __moduleDefault32;
-import cleanupResponseBody from "./response/cleanup/cleanup.mjs";
+import cleanupResponseBody from "./response/cleanup.mjs";
 import __moduleDefault35 from "./response/cancellation.mjs";
 const cancelAbortedSpeechResponse = __moduleDefault35;
 import { log as defaultLog } from "@eliware/common";

@@ -1,4 +1,4 @@
-import cleanupResponseBody from "./cleanup/cleanup.mjs";
+import cleanupResponseBody from "./cleanup.mjs";
 
 function cancelAbortedSpeechResponse({ response, signal, guildId, userId, log }) {
   if (!signal?.aborted) return false;

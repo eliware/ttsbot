@@ -1,4 +1,4 @@
-import cleanupResponseBody from "./audio/response/cleanup/cleanup.mjs";
+import cleanupResponseBody from "./audio/response/cleanup.mjs";
 
 function cleanupCurrent(current, { responseBody, abort = true } = {}) {
   if (!current) return;

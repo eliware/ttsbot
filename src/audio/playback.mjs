@@ -6,6 +6,7 @@ import __moduleDefault22 from "./request-lifecycle.mjs";
 const executeSpeechRequest = __moduleDefault22;
 import __moduleDefault23 from "./playback/events.mjs";
 const waitForPlayback = __moduleDefault23;
+import attachStreamMetrics from "./stream/metrics.mjs";
 import cleanupPlaybackFailure from "./playback/failure-cleanup.mjs";
 
 function createPlayback(options = {}) {
@@ -62,6 +63,16 @@ function createPlayback(options = {}) {
 
     try {
       const { resampler, jitterBuffer, resource } = buildPipeline(source);
+      const getAudioBytes = attachStreamMetrics({
+        source,
+        resampler,
+        metrics,
+        receivedAt,
+        guildId,
+        userId,
+        log: logger,
+        now,
+      });
       const player = state.player;
       Object.assign(current, { player, resource, source, resampler, jitterBuffer });
       return await waitForPlayback({
@@ -74,6 +85,7 @@ function createPlayback(options = {}) {
         state,
         current,
         metrics,
+        getAudioBytes,
         receivedAt,
         guildId,
         userId,

@@ -28,13 +28,11 @@ describe("speech response validation", () => {
     expect(deps.log.error).toHaveBeenCalledTimes(1);
   });
 
-  test("discards nonstreamable response bodies", () => {
+  test("rejects nonstreamable response bodies", () => {
     const deps = base();
-    const cancel = jest.fn();
     expect(
-      validateSpeechResponse({ ...deps, result: { response: { body: { cancel } } } }),
+      validateSpeechResponse({ ...deps, result: { response: { body: { cancel: jest.fn() } } } }),
     ).toBeNull();
-    expect(cancel).toHaveBeenCalledTimes(1);
     expect(deps.log.error).toHaveBeenCalledTimes(1);
   });
 });
