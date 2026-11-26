@@ -1,5 +1,5 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import __moduleDefault77 from "../../src/text/rule-loader.mjs";
+import __moduleDefault77 from "../../../src/text/rule/loader.mjs";
 const createReplacementRuleLoader = __moduleDefault77;
 
 describe("replacement rule loader", () => {

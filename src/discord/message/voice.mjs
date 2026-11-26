@@ -1,9 +1,7 @@
+import handleVoiceAssignmentFailure from "./assignment-fallback.mjs";
+
 async function assignMessageVoice({ assignVoice, guildId, userId, state, log }) {
-  try {
-    await assignVoice(guildId, userId, state);
-  } catch (error) {
-    log.error("Failed to assign user voice", error);
-  }
+  await handleVoiceAssignmentFailure({ assignVoice, guildId, userId, state, log });
 }
 
 export default assignMessageVoice;

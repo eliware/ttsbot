@@ -1,4 +1,4 @@
-import createReplacementRuleLoader from "./rule-loader.mjs";
+import createReplacementRuleLoader from "./rule/loader.mjs";
 
 function createReplacementLoadFallback({
   readReplacements,

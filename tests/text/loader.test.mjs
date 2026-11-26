@@ -14,6 +14,14 @@ describe("replacement loader", () => {
     expect(readReplacements).toHaveBeenCalledTimes(1);
   });
 
+  test("composes custom rule loading with a cached result", async () => {
+    const loadReplacementRules = jest.fn(async () => [{ search: "a", replace: "b" }]);
+    const loadReplacements = createReplacementLoader({ loadReplacementRules });
+    await expect(loadReplacements()).resolves.toEqual([{ search: "a", replace: "b" }]);
+    await expect(loadReplacements()).resolves.toEqual([{ search: "a", replace: "b" }]);
+    expect(loadReplacementRules).toHaveBeenCalledTimes(1);
+  });
+
   test("retries after a temporary replacement-file failure", async () => {
     const readReplacements = jest
       .fn()
