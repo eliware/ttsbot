@@ -5,6 +5,7 @@
 ### Changed
 
 - Update dependencies and refresh the lockfile.
+- Use the Eliware CentOS Stream 10 Node.js 26 image for container builds.
 
 ## 15.1.2 — 2026-11-12
 

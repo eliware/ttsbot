@@ -1,22 +1,25 @@
 # syntax=docker/dockerfile:1.7
-FROM node:26-bookworm-slim
+FROM ghcr.io/eliware/centos10-node26:latest
 
 ENV NODE_ENV=production \
     HEALTH_PORT=3040 \
     HEALTH_HOST=0.0.0.0
 
+USER root
 WORKDIR /opt/ttsbot
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-        build-essential \
+RUN dnf install -y \
+        gcc-c++ \
+        make \
         ca-certificates \
-        libopus-dev \
-        pkg-config \
-        python3 \
-    && rm -rf /var/lib/apt/lists/*
+        pkgconf-pkg-config \
+        python3-devel \
+    && dnf clean all \
+    && rm -rf /var/cache/dnf
 
 COPY package*.json ./
+RUN chown node:node /opt/ttsbot
+USER node
 RUN npm ci --omit=dev \
     && npm cache clean --force
 
