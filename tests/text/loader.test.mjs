@@ -28,7 +28,7 @@ describe("replacement loader", () => {
       .mockRejectedValueOnce(new Error("temporary read failure"))
       .mockResolvedValue(JSON.stringify([{ search: "brb", replace: "be right back" }]));
     const loadReplacements = createReplacementLoader({ readReplacements });
-    await expect(loadReplacements()).resolves.toEqual([]);
+    await expect(loadReplacements()).rejects.toThrow("temporary read failure");
     await expect(loadReplacements()).resolves.toMatchObject([{ replace: "be right back" }]);
     expect(readReplacements).toHaveBeenCalledTimes(2);
   });
