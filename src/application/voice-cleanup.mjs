@@ -1,4 +1,15 @@
-function destroyGuildVoiceConnection({ guildId, getVoiceConnection, ensureGuildState, log }) {
+async function cleanupGuildVoice({
+  guildId,
+  stopAndClear,
+  getVoiceConnection,
+  ensureGuildState,
+  log,
+}) {
+  try {
+    await stopAndClear(guildId);
+  } catch (error) {
+    log.error("Failed to stop guild audio", error);
+  }
   try {
     getVoiceConnection(guildId)?.destroy();
   } catch (error) {
@@ -11,4 +22,4 @@ function destroyGuildVoiceConnection({ guildId, getVoiceConnection, ensureGuildS
   }
 }
 
-export default destroyGuildVoiceConnection;
+export default cleanupGuildVoice;
