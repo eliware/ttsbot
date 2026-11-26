@@ -1,5 +1,8 @@
-import { recordSpeechResponseMetrics } from "./metrics.mjs";
+import __moduleDefault31 from "./metrics.mjs";
+const recordSpeechResponseMetrics = __moduleDefault31;
 
-export function observeSpeechResponse({ metrics, now, receivedAt, guildId, userId, hasBody, log }) {
+function observeSpeechResponse({ metrics, now, receivedAt, guildId, userId, hasBody, log }) {
   recordSpeechResponseMetrics({ metrics, now, receivedAt, guildId, userId, hasBody, log });
 }
+
+export default observeSpeechResponse;

@@ -1,7 +1,9 @@
-import { destroyGuildVoiceConnection } from "./voice-cleanup.mjs";
-import { getGuildStateIds as getActiveGuildStateIds } from "../tts/state.mjs";
+import __moduleDefault0 from "./voice-cleanup.mjs";
+const destroyGuildVoiceConnection = __moduleDefault0;
+import __moduleDefault1 from "../tts/state.mjs";
+const getActiveGuildStateIds = __moduleDefault1.getGuildStateIds;
 
-export async function cleanupGuildAudio({
+async function cleanupGuildAudio({
   client,
   stopAndClear,
   getVoiceConnection,
@@ -16,10 +18,13 @@ export async function cleanupGuildAudio({
   }
 }
 
-export async function stopGuildAudio({ guildId, stopAndClear, log }) {
+async function stopGuildAudio({ guildId, stopAndClear, log }) {
   try {
     await stopAndClear(guildId);
   } catch (error) {
     log.error("Failed to stop guild audio", error);
   }
 }
+
+Object.assign(cleanupGuildAudio, { stopGuildAudio });
+export default cleanupGuildAudio;

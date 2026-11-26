@@ -1,9 +1,4 @@
-export function destroyGuildVoiceConnection({
-  guildId,
-  getVoiceConnection,
-  ensureGuildState,
-  log,
-}) {
+function destroyGuildVoiceConnection({ guildId, getVoiceConnection, ensureGuildState, log }) {
   try {
     getVoiceConnection(guildId)?.destroy();
   } catch (error) {
@@ -15,3 +10,5 @@ export function destroyGuildVoiceConnection({
     log.error("Failed to clear guild voice state", error);
   }
 }
+
+export default destroyGuildVoiceConnection;

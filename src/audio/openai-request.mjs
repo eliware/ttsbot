@@ -1,4 +1,4 @@
-export function requestSpeechOnce({ client, input, voice, signal }) {
+function requestSpeechOnce({ client, input, voice, signal }) {
   return client.audio.speech.create({
     model: "tts-1",
     input,
@@ -8,3 +8,5 @@ export function requestSpeechOnce({ client, input, voice, signal }) {
     signal,
   });
 }
+
+export default requestSpeechOnce;

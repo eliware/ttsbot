@@ -1,11 +1,14 @@
-export function isRetryableOpenAIError(error) {
+function isRetryableOpenAIError(error) {
   return error?.status === 429 || error?.status >= 500;
 }
 
-export function openAIRetryDelay(attempt) {
+function openAIRetryDelay(attempt) {
   return 250 * 2 ** (attempt - 1);
 }
 
-export function shouldLogBufferUnderrun(playbackStarted) {
+function shouldLogBufferUnderrun(playbackStarted) {
   return playbackStarted === true;
 }
+
+Object.assign(isRetryableOpenAIError, { openAIRetryDelay, shouldLogBufferUnderrun });
+export default isRetryableOpenAIError;

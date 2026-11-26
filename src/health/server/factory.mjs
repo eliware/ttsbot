@@ -1,5 +1,7 @@
 import { createServer } from "node:http";
 
-export function createHealthHttpServer(handler) {
+function createHealthHttpServer(handler) {
   return createServer(handler);
 }
+
+export default createHealthHttpServer;

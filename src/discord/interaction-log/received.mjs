@@ -1,4 +1,4 @@
-export function logReceivedInteraction(log, interaction) {
+function logReceivedInteraction(log, interaction) {
   log.debug("Discord command received", {
     guildId: interaction.guildId,
     channelId: interaction.channelId,
@@ -6,3 +6,5 @@ export function logReceivedInteraction(log, interaction) {
     command: interaction.commandName,
   });
 }
+
+export default logReceivedInteraction;

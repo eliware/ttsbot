@@ -1,10 +1,16 @@
-import { shouldLogBufferUnderrun } from "../../ttsPolicies.mjs";
-import { attachAudioStreamErrorHandlers } from "../stream/errors.mjs";
-import { attachStreamMetrics } from "../stream/metrics.mjs";
-import { logPlaybackIdle, logPlaybackStarted } from "./metrics.mjs";
-import { cleanupPlayback } from "./cleanup.mjs";
+import __moduleDefault10 from "../../ttsPolicies.mjs";
+const shouldLogBufferUnderrun = __moduleDefault10.shouldLogBufferUnderrun;
+import __moduleDefault11 from "../stream/errors.mjs";
+const attachAudioStreamErrorHandlers = __moduleDefault11;
+import __moduleDefault12 from "../stream/metrics.mjs";
+const attachStreamMetrics = __moduleDefault12;
+import __moduleDefault13 from "./metrics.mjs";
+const logPlaybackIdle = __moduleDefault13.logPlaybackIdle;
+const logPlaybackStarted = __moduleDefault13;
+import __moduleDefault14 from "./cleanup.mjs";
+const cleanupPlayback = __moduleDefault14;
 
-export function waitForPlayback({
+function waitForPlayback({
   source,
   jitterBuffer,
   response,
@@ -94,3 +100,5 @@ export function waitForPlayback({
     }
   });
 }
+
+export default waitForPlayback;

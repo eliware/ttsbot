@@ -1,8 +1,10 @@
 import { log as defaultLog } from "@eliware/common";
-import { ensureGuildState } from "./state.mjs";
-import { stopGuildPlayer } from "./player-control.mjs";
+import __moduleDefault92 from "./state.mjs";
+const ensureGuildState = __moduleDefault92;
+import __moduleDefault93 from "./player-control.mjs";
+const stopGuildPlayer = __moduleDefault93;
 
-export function createSkipAction({ getGuildState = ensureGuildState, log = defaultLog } = {}) {
+function createSkipAction({ getGuildState = ensureGuildState, log = defaultLog } = {}) {
   return async function skipCurrent(guildId) {
     const state = getGuildState(guildId);
     log.debug("Skipping current TTS", {
@@ -15,4 +17,7 @@ export function createSkipAction({ getGuildState = ensureGuildState, log = defau
   };
 }
 
-export const skipCurrent = createSkipAction();
+const skipCurrent = createSkipAction();
+
+Object.assign(createSkipAction, { skipCurrent });
+export default createSkipAction;

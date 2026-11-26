@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { validateSpeechResponse } from "../../src/audio/response.mjs";
+import __moduleDefault29 from "../../src/audio/response.mjs";
+const validateSpeechResponse = __moduleDefault29;
 
 const base = () => ({
   signal: new AbortController().signal,

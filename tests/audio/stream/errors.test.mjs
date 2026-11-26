@@ -1,6 +1,7 @@
 import { EventEmitter } from "node:events";
 import { describe, expect, jest, test } from "@jest/globals";
-import { attachAudioStreamErrorHandlers } from "../../../src/audio/stream/errors.mjs";
+import __moduleDefault32 from "../../../src/audio/stream/errors.mjs";
+const attachAudioStreamErrorHandlers = __moduleDefault32;
 
 describe("audio stream errors", () => {
   test("logs source and resampler errors", () => {

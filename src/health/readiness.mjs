@@ -1,4 +1,4 @@
-export function createHealthReadiness() {
+function createHealthReadiness() {
   let ready = false;
   return {
     getReady: () => ready,
@@ -7,3 +7,5 @@ export function createHealthReadiness() {
     },
   };
 }
+
+export default createHealthReadiness;

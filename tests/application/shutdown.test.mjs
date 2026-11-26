@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { createApplicationShutdown } from "../../src/application/shutdown.mjs";
+import __moduleDefault8 from "../../src/application/shutdown.mjs";
+const createApplicationShutdown = __moduleDefault8;
 
 function makeShutdown({ client = {}, startupPending = false, healthError, discordError } = {}) {
   const health = {

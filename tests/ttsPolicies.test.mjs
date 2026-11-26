@@ -1,9 +1,8 @@
 import { describe, expect, test } from "@jest/globals";
-import {
-  isRetryableOpenAIError,
-  openAIRetryDelay,
-  shouldLogBufferUnderrun,
-} from "../src/ttsPolicies.mjs";
+import __moduleDefault91 from "../src/ttsPolicies.mjs";
+const isRetryableOpenAIError = __moduleDefault91;
+const openAIRetryDelay = __moduleDefault91.openAIRetryDelay;
+const shouldLogBufferUnderrun = __moduleDefault91.shouldLogBufferUnderrun;
 
 describe("OpenAI retry policy", () => {
   test("retries rate limits and server failures only", () => {

@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { createVoiceAssigner } from "../../../src/tts/voice/assignment.mjs";
+import __moduleDefault89 from "../../../src/tts/voice/assignment.mjs";
+const createVoiceAssigner = __moduleDefault89.createVoiceAssigner;
 
 describe("voice assignment", () => {
   test("assigns a voice and persists it", async () => {

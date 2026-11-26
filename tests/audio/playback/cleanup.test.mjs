@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { cleanupPlayback } from "../../../src/audio/playback/cleanup.mjs";
+import __moduleDefault18 from "../../../src/audio/playback/cleanup.mjs";
+const cleanupPlayback = __moduleDefault18;
 
 describe("playback cleanup", () => {
   test("preserves a newer current playback item", () => {

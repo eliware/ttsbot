@@ -1,7 +1,9 @@
-import { createReplacementLoadFallback } from "./fallback.mjs";
-import { createCachedLoader } from "./cache.mjs";
+import __moduleDefault79 from "./fallback.mjs";
+const createReplacementLoadFallback = __moduleDefault79.createReplacementLoadFallback;
+import __moduleDefault80 from "./cache.mjs";
+const createCachedLoader = __moduleDefault80;
 
-export function createReplacementLoader({
+function createReplacementLoader({
   readReplacements,
   loadReplacementRules = createReplacementLoadFallback({ readReplacements }),
 } = {}) {
@@ -10,3 +12,5 @@ export function createReplacementLoader({
     return (await loadCachedRules()) ?? [];
   };
 }
+
+export default createReplacementLoader;

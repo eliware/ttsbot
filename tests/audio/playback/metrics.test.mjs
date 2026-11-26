@@ -1,5 +1,7 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { logPlaybackStarted, logPlaybackIdle } from "../../../src/audio/playback/metrics.mjs";
+import __moduleDefault21 from "../../../src/audio/playback/metrics.mjs";
+const logPlaybackStarted = __moduleDefault21;
+const logPlaybackIdle = __moduleDefault21.logPlaybackIdle;
 
 describe("playback metrics", () => {
   test("omits connection timing when the receive time is unknown", () => {

@@ -1,6 +1,7 @@
-import { createGuildAudioPlayer } from "./player.mjs";
+import __moduleDefault94 from "./player.mjs";
+const createGuildAudioPlayer = __moduleDefault94;
 
-export function createGuildState({ guildId, createPlayer = createGuildAudioPlayer }) {
+function createGuildState({ guildId, createPlayer = createGuildAudioPlayer }) {
   return {
     connection: null,
     player: createPlayer({ guildId }),
@@ -13,3 +14,5 @@ export function createGuildState({ guildId, createPlayer = createGuildAudioPlaye
     current: null,
   };
 }
+
+export default createGuildState;

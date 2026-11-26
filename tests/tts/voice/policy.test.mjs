@@ -1,5 +1,6 @@
 import { describe, expect, test } from "@jest/globals";
-import { selectLeastUsedVoice } from "../../../src/tts/voice/policy.mjs";
+import __moduleDefault90 from "../../../src/tts/voice/policy.mjs";
+const selectLeastUsedVoice = __moduleDefault90;
 
 describe("voice allocation policy", () => {
   test("selects a least-used voice", () => {

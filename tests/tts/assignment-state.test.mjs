@@ -1,5 +1,6 @@
 import { describe, expect, test } from "@jest/globals";
-import { ensureAssignmentState } from "../../src/tts/assignment-state.mjs";
+import __moduleDefault78 from "../../src/tts/assignment-state.mjs";
+const ensureAssignmentState = __moduleDefault78;
 
 describe("assignment state", () => {
   test("initializes voice assignment state and preserves existing values", () => {

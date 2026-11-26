@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { startDiscordApplication } from "../src/application.mjs";
+import __moduleDefault10 from "../src/application.mjs";
+const startDiscordApplication = __moduleDefault10;
 
 function createHarness({
   guildIds = ["guild-1"],

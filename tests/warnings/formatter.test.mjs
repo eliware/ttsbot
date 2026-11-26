@@ -1,5 +1,6 @@
 import { describe, expect, test } from "@jest/globals";
-import { formatNodeWarning } from "../../src/warnings/formatter.mjs";
+import __moduleDefault93 from "../../src/warnings/formatter.mjs";
+const formatNodeWarning = __moduleDefault93;
 
 describe("Node warning formatter", () => {
   test("formats warnings with and without codes", () => {

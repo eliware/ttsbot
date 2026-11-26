@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { createCachedLoader } from "../../src/text/cache.mjs";
+import __moduleDefault69 from "../../src/text/cache.mjs";
+const createCachedLoader = __moduleDefault69;
 
 describe("cached loader", () => {
   test("loads a value once and reuses it", async () => {

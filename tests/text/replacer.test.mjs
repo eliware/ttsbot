@@ -1,6 +1,8 @@
 import { describe, expect, test } from "@jest/globals";
-import { createTextReplacer } from "../../src/text/replacer.mjs";
-import { replaceText as defaultReplaceText } from "../../src/text/default-replacer.mjs";
+import __moduleDefault75 from "../../src/text/replacer.mjs";
+const createTextReplacer = __moduleDefault75;
+import __moduleDefault76 from "../../src/text/default-replacer.mjs";
+const defaultReplaceText = __moduleDefault76;
 
 describe("text replacer", () => {
   test("uses the configured replacement file in the default replacer", async () => {

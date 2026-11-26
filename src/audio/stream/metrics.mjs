@@ -1,7 +1,9 @@
-import { attachStreamMetricListeners } from "../stream-metrics/listeners.mjs";
-import { attachAudioByteCounter } from "../stream-metrics/byte-counter.mjs";
+import __moduleDefault38 from "../stream-metrics/listeners.mjs";
+const attachStreamMetricListeners = __moduleDefault38;
+import __moduleDefault39 from "../stream-metrics/byte-counter.mjs";
+const attachAudioByteCounter = __moduleDefault39;
 
-export function attachStreamMetrics({
+function attachStreamMetrics({
   source,
   resampler,
   metrics,
@@ -25,3 +27,5 @@ export function attachStreamMetrics({
   });
   return getAudioBytes;
 }
+
+export default attachStreamMetrics;

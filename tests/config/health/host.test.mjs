@@ -1,5 +1,6 @@
 import { describe, expect, test } from "@jest/globals";
-import { getHealthHost } from "../../../src/config/health/host.mjs";
+import __moduleDefault37 from "../../../src/config/health/host.mjs";
+const getHealthHost = __moduleDefault37;
 
 describe("health host configuration", () => {
   test.each([

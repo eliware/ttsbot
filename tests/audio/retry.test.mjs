@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { requestSpeech } from "../../src/audio/retry.mjs";
+import __moduleDefault30 from "../../src/audio/retry.mjs";
+const requestSpeech = __moduleDefault30;
 
 test("returns the first response with the expected speech settings", async () => {
   const response = { body: Buffer.from("audio") };

@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { validatePlaybackInput } from "../../src/audio/input-validation.mjs";
+import __moduleDefault14 from "../../src/audio/input-validation.mjs";
+const validatePlaybackInput = __moduleDefault14;
 
 test("accepts valid text when a voice connection exists", () => {
   expect(

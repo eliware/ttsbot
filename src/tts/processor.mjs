@@ -1,9 +1,12 @@
 import { log as defaultLog } from "@eliware/common";
-import { playText as defaultPlayText } from "../audio/default-playback.mjs";
-import { ensureGuildState } from "./state.mjs";
-import { logPlaybackFailure } from "./playback-failure.mjs";
+import __moduleDefault87 from "../audio/default-playback.mjs";
+const defaultPlayText = __moduleDefault87;
+import __moduleDefault88 from "./state.mjs";
+const ensureGuildState = __moduleDefault88;
+import __moduleDefault89 from "./playback-failure.mjs";
+const logPlaybackFailure = __moduleDefault89;
 
-export function createQueueProcessor({
+function createQueueProcessor({
   getGuildState = ensureGuildState,
   playText = defaultPlayText,
   log = defaultLog,
@@ -49,4 +52,7 @@ export function createQueueProcessor({
   };
 }
 
-export const processQueue = createQueueProcessor();
+const processQueue = createQueueProcessor();
+
+Object.assign(createQueueProcessor, { processQueue });
+export default createQueueProcessor;

@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { registerNodeWarningListener } from "../../src/warnings/listener.mjs";
+import __moduleDefault94 from "../../src/warnings/listener.mjs";
+const registerNodeWarningListener = __moduleDefault94;
 
 describe("Node warning listener", () => {
   test("uses the process warning source by default", () => {

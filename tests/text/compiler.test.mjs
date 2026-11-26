@@ -1,5 +1,6 @@
 import { describe, expect, test } from "@jest/globals";
-import { compileReplacements } from "../../src/text/compiler.mjs";
+import __moduleDefault70 from "../../src/text/compiler.mjs";
+const compileReplacements = __moduleDefault70;
 
 describe("replacement compiler", () => {
   test("compiles escaped whole-word rules without regard to case", () => {

@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { createOpenAIClient } from "../../src/audio/client.mjs";
+import __moduleDefault11 from "../../src/audio/client.mjs";
+const createOpenAIClient = __moduleDefault11;
 
 test("creates and caches the OpenAI client on first use", () => {
   const client = {};

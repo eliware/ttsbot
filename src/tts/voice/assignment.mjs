@@ -1,8 +1,13 @@
-import { userHasSettings, loadUserSettings, saveUserSettings } from "../../settings.mjs";
-import { ensureAssignmentState } from "../assignment-state.mjs";
-import { selectLeastUsedVoice } from "./policy.mjs";
+import __moduleDefault98 from "../../settings.mjs";
+const userHasSettings = __moduleDefault98.userHasSettings;
+const loadUserSettings = __moduleDefault98;
+const saveUserSettings = __moduleDefault98.saveUserSettings;
+import __moduleDefault99 from "../assignment-state.mjs";
+const ensureAssignmentState = __moduleDefault99;
+import __moduleDefault100 from "./policy.mjs";
+const selectLeastUsedVoice = __moduleDefault100;
 
-export const AVAILABLE_VOICES = [
+const AVAILABLE_VOICES = [
   "alloy",
   "ash",
   "coral",
@@ -14,7 +19,7 @@ export const AVAILABLE_VOICES = [
   "shimmer",
 ];
 
-export function createVoiceAssigner({
+function createVoiceAssigner({
   hasSettings = userHasSettings,
   loadSettings = loadUserSettings,
   saveSettings = saveUserSettings,
@@ -37,3 +42,6 @@ export function createVoiceAssigner({
     state.assignedVoices[userId] = voice;
   };
 }
+
+Object.assign(AVAILABLE_VOICES, { createVoiceAssigner });
+export default AVAILABLE_VOICES;

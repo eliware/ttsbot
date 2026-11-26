@@ -1,5 +1,6 @@
 import { describe, expect, test } from "@jest/globals";
-import { isIgnoredNodeWarning } from "../../src/warnings/filter.mjs";
+import __moduleDefault92 from "../../src/warnings/filter.mjs";
+const isIgnoredNodeWarning = __moduleDefault92;
 
 describe("Node warning filter", () => {
   test("ignores only the known punycode deprecation", () => {

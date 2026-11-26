@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { logIgnoredInteraction } from "../../../src/discord/interaction-log/ignored.mjs";
+import __moduleDefault48 from "../../../src/discord/interaction-log/ignored.mjs";
+const logIgnoredInteraction = __moduleDefault48;
 
 test("logs ignored interactions", () => {
   const log = { debug: jest.fn() };

@@ -1,8 +1,11 @@
 import { log } from "@eliware/common";
-import { applyReplacements, normalizeReplacementInput } from "./applicator.mjs";
-import { preserveTextOnReplacementFailure } from "./fallback.mjs";
+import __moduleDefault81 from "./applicator.mjs";
+const applyReplacements = __moduleDefault81.applyReplacements;
+const normalizeReplacementInput = __moduleDefault81;
+import __moduleDefault82 from "./fallback.mjs";
+const preserveTextOnReplacementFailure = __moduleDefault82;
 
-export function createTextReplacer({ loadReplacements, logger = log }) {
+function createTextReplacer({ loadReplacements, logger = log }) {
   return async function replaceText(text) {
     const inputText = normalizeReplacementInput(text);
     return preserveTextOnReplacementFailure(
@@ -12,3 +15,5 @@ export function createTextReplacer({ loadReplacements, logger = log }) {
     );
   };
 }
+
+export default createTextReplacer;

@@ -1,4 +1,4 @@
-export function configureLogLevel(logger, value) {
+function configureLogLevel(logger, value) {
   if (value == null || value === "") return;
   const level = String(value).trim().toLowerCase();
   if (!Object.hasOwn(logger.levels ?? {}, level)) {
@@ -7,3 +7,5 @@ export function configureLogLevel(logger, value) {
   }
   logger.level = level;
 }
+
+export default configureLogLevel;

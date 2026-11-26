@@ -1,5 +1,6 @@
 import { describe, expect, test } from "@jest/globals";
-import { createJitterBuffer } from "../src/jitterBuffer.mjs";
+import __moduleDefault66 from "../src/jitterBuffer.mjs";
+const createJitterBuffer = __moduleDefault66;
 
 describe("jitter buffer", () => {
   test("holds initial PCM until primed, then passes data and flushes all output", async () => {

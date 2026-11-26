@@ -1,6 +1,7 @@
 import { EventEmitter } from "node:events";
 import { describe, expect, jest, test } from "@jest/globals";
-import { createPlayback } from "../../src/audio/playback.mjs";
+import __moduleDefault22 from "../../src/audio/playback.mjs";
+const createPlayback = __moduleDefault22;
 
 class FakeStream extends EventEmitter {
   constructor() {

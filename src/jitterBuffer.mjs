@@ -1,10 +1,11 @@
 import { Transform } from "node:stream";
-import { parseJitterBufferMs } from "./config/jitter-buffer.mjs";
+import __moduleDefault67 from "./config/jitter-buffer.mjs";
+const parseJitterBufferMs = __moduleDefault67;
 
 const JITTER_BUFFER_MS = parseJitterBufferMs();
 const PCM_BYTES_PER_SECOND = 48_000 * 2 * 2;
 
-export function createJitterBuffer() {
+function createJitterBuffer() {
   const targetBytes = Math.round((PCM_BYTES_PER_SECOND * JITTER_BUFFER_MS) / 1000);
   let bufferedChunks = [];
   let bufferedBytes = 0;
@@ -33,4 +34,5 @@ export function createJitterBuffer() {
   });
 }
 
-export { parseJitterBufferMs } from "./config/jitter-buffer.mjs";
+Object.assign(createJitterBuffer, { parseJitterBufferMs });
+export default createJitterBuffer;

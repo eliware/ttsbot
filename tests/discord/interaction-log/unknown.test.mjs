@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { logUnknownInteractionCommand } from "../../../src/discord/interaction-log/unknown.mjs";
+import __moduleDefault51 from "../../../src/discord/interaction-log/unknown.mjs";
+const logUnknownInteractionCommand = __moduleDefault51;
 
 test("warns about unknown commands", () => {
   const log = { warn: jest.fn() };

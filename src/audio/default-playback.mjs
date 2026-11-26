@@ -1,3 +1,6 @@
-import { createPlayback } from "./playback.mjs";
+import __moduleDefault4 from "./playback.mjs";
+const createPlayback = __moduleDefault4;
 
-export const playText = createPlayback();
+const playText = createPlayback();
+
+export default playText;

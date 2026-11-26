@@ -1,7 +1,8 @@
 import { log as defaultLog } from "@eliware/common";
-import { createReplacementRuleLoader } from "./rule-loader.mjs";
+import __moduleDefault78 from "./rule-loader.mjs";
+const createReplacementRuleLoader = __moduleDefault78;
 
-export async function preserveTextOnReplacementFailure(inputText, operation, logger = defaultLog) {
+async function preserveTextOnReplacementFailure(inputText, operation, logger = defaultLog) {
   try {
     return await operation();
   } catch (error) {
@@ -10,7 +11,7 @@ export async function preserveTextOnReplacementFailure(inputText, operation, log
   }
 }
 
-export function createReplacementLoadFallback({
+function createReplacementLoadFallback({
   readReplacements,
   loadRules = createReplacementRuleLoader({ readReplacements }),
 } = {}) {
@@ -22,3 +23,6 @@ export function createReplacementLoadFallback({
     }
   };
 }
+
+Object.assign(preserveTextOnReplacementFailure, { createReplacementLoadFallback });
+export default preserveTextOnReplacementFailure;

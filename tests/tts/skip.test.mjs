@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { createSkipAction } from "../../src/tts/skip.mjs";
+import __moduleDefault85 from "../../src/tts/skip.mjs";
+const createSkipAction = __moduleDefault85;
 
 describe("skip action", () => {
   test("stops the player and cancels current audio", async () => {

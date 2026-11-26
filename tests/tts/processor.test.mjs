@@ -1,6 +1,8 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { createQueueProcessor } from "../../src/tts/processor.mjs";
-import { createStopAction } from "../../src/tts/stop.mjs";
+import __moduleDefault83 from "../../src/tts/processor.mjs";
+const createQueueProcessor = __moduleDefault83;
+import __moduleDefault84 from "../../src/tts/stop.mjs";
+const createStopAction = __moduleDefault84;
 
 describe("TTS queue processor", () => {
   test("plays queued jobs in order and clears the playing flag", async () => {

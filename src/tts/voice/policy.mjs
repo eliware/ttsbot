@@ -1,4 +1,4 @@
-export function selectLeastUsedVoice({ voices, assignments, random = Math.random }) {
+function selectLeastUsedVoice({ voices, assignments, random = Math.random }) {
   if (voices.length === 0) throw new RangeError("At least one voice is required");
   const usage = new Map(voices.map((voice) => [voice, 0]));
   for (const voice of Object.values(assignments)) {
@@ -12,3 +12,5 @@ export function selectLeastUsedVoice({ voices, assignments, random = Math.random
   );
   return candidates[index];
 }
+
+export default selectLeastUsedVoice;

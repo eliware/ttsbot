@@ -1,3 +1,5 @@
-export function logHealthServerListening({ log, host, port }) {
+function logHealthServerListening({ log, host, port }) {
   log.info("Health server listening", { host, port });
 }
+
+export default logHealthServerListening;

@@ -1,4 +1,4 @@
-export function logPlaybackStarted({ metrics, receivedAt, guildId, userId, log, now }) {
+function logPlaybackStarted({ metrics, receivedAt, guildId, userId, log, now }) {
   if (metrics.playbackFirstByteAt != null) return false;
   metrics.playbackFirstByteAt = now();
   log.debug("Discord audio playback started", {
@@ -11,7 +11,7 @@ export function logPlaybackStarted({ metrics, receivedAt, guildId, userId, log, 
   return true;
 }
 
-export function logPlaybackIdle({
+function logPlaybackIdle({
   metrics,
   getAudioBytes,
   source,
@@ -58,3 +58,6 @@ export function logPlaybackIdle({
     },
   });
 }
+
+Object.assign(logPlaybackStarted, { logPlaybackIdle });
+export default logPlaybackStarted;

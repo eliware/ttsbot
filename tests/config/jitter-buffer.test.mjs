@@ -1,5 +1,6 @@
 import { describe, expect, test } from "@jest/globals";
-import { parseJitterBufferMs } from "../../src/config/jitter-buffer.mjs";
+import __moduleDefault42 from "../../src/config/jitter-buffer.mjs";
+const parseJitterBufferMs = __moduleDefault42;
 
 describe("jitter buffer configuration", () => {
   test("parses and clamps the configured delay", () => {

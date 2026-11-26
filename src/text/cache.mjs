@@ -1,4 +1,4 @@
-export function createCachedLoader(load) {
+function createCachedLoader(load) {
   let cache = null;
   return async function loadCachedValue() {
     if (cache) return cache;
@@ -6,3 +6,5 @@ export function createCachedLoader(load) {
     return cache;
   };
 }
+
+export default createCachedLoader;

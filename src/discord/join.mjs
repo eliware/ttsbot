@@ -4,14 +4,16 @@ import {
   entersState,
   VoiceConnectionStatus,
 } from "@discordjs/voice";
-import { ensureAssignmentState } from "../tts/assignment-state.mjs";
-import { setGuildVoiceConnection } from "./connection-state.mjs";
-import { handleJoinFailure } from "./join-failure.mjs";
+import __moduleDefault52 from "../tts/assignment-state.mjs";
+const ensureAssignmentState = __moduleDefault52;
+import __moduleDefault53 from "./connection-state.mjs";
+const setGuildVoiceConnection = __moduleDefault53;
+import __moduleDefault54 from "./join-failure.mjs";
+const handleJoinFailure = __moduleDefault54;
 
-const loadGuildState = async (guildId) =>
-  (await import("../tts/state.mjs")).ensureGuildState(guildId);
+const loadGuildState = async (guildId) => (await import("../tts/state.mjs")).default(guildId);
 
-export function createJoinAction({
+function createJoinAction({
   log,
   getConnection = getVoiceConnection,
   joinConnection = joinVoiceChannel,
@@ -76,3 +78,5 @@ export function createJoinAction({
     }
   };
 }
+
+export default createJoinAction;

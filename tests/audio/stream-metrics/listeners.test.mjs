@@ -1,6 +1,7 @@
 import { EventEmitter } from "node:events";
 import { describe, expect, jest, test } from "@jest/globals";
-import { attachStreamMetricListeners } from "../../../src/audio/stream-metrics/listeners.mjs";
+import __moduleDefault35 from "../../../src/audio/stream-metrics/listeners.mjs";
+const attachStreamMetricListeners = __moduleDefault35;
 
 describe("stream metric listeners", () => {
   test("logs source timing when receive time is unknown", () => {

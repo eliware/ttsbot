@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { logReceivedInteraction } from "../../../src/discord/interaction-log/received.mjs";
+import __moduleDefault50 from "../../../src/discord/interaction-log/received.mjs";
+const logReceivedInteraction = __moduleDefault50;
 
 test("logs received command details", () => {
   const log = { debug: jest.fn() };

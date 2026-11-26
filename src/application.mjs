@@ -1,7 +1,9 @@
-import { cleanupGuildAudio } from "./application/audio-cleanup.mjs";
-import { createApplicationShutdown } from "./application/shutdown.mjs";
+import __moduleDefault2 from "./application/audio-cleanup.mjs";
+const cleanupGuildAudio = __moduleDefault2;
+import __moduleDefault3 from "./application/shutdown.mjs";
+const createApplicationShutdown = __moduleDefault3;
 
-export async function startDiscordApplication({
+async function startDiscordApplication({
   startDiscordClient,
   startHealthServer,
   registerSignals,
@@ -50,3 +52,5 @@ export async function startDiscordApplication({
     throw error;
   }
 }
+
+export default startDiscordApplication;

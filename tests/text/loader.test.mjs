@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { createReplacementLoader } from "../../src/text/loader.mjs";
+import __moduleDefault74 from "../../src/text/loader.mjs";
+const createReplacementLoader = __moduleDefault74;
 
 describe("replacement loader", () => {
   test("loads replacement rules once and reuses the cache", async () => {

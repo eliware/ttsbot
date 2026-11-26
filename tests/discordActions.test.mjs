@@ -1,5 +1,7 @@
 import { expect, jest, test } from "@jest/globals";
-import { AVAILABLE_VOICES, createDiscordActions } from "../src/discordActions.mjs";
+import __moduleDefault61 from "../src/discordActions.mjs";
+const AVAILABLE_VOICES = __moduleDefault61;
+const createDiscordActions = __moduleDefault61.createDiscordActions;
 
 test("builds the command action set and exports available voices", () => {
   const actions = createDiscordActions({

@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { createPlaybackActions } from "../../src/discord/playback.mjs";
+import __moduleDefault59 from "../../src/discord/playback.mjs";
+const createPlaybackActions = __moduleDefault59;
 
 describe("Discord playback actions", () => {
   test("runs default queue actions", async () => {

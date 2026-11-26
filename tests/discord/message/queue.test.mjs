@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { enqueueMessageForSpeech } from "../../../src/discord/message/queue.mjs";
+import __moduleDefault57 from "../../../src/discord/message/queue.mjs";
+const enqueueMessageForSpeech = __moduleDefault57;
 
 describe("message speech queue helper", () => {
   test("logs and queues normalized message content", async () => {

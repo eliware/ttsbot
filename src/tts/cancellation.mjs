@@ -1,7 +1,10 @@
-import { cleanupCurrent } from "../audioLifecycle.mjs";
+import __moduleDefault85 from "../audioLifecycle.mjs";
+const cleanupCurrent = __moduleDefault85;
 
-export function cancelCurrent(state) {
+function cancelCurrent(state) {
   if (!state.current) return;
   cleanupCurrent(state.current);
   state.current = null;
 }
+
+export default cancelCurrent;

@@ -1,1 +1,3 @@
-export const sleep = (delayMs) => new Promise((resolve) => setTimeout(resolve, delayMs));
+const sleep = (delayMs) => new Promise((resolve) => setTimeout(resolve, delayMs));
+
+export default sleep;

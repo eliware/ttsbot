@@ -1,8 +1,7 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import {
-  createReplacementLoadFallback,
-  preserveTextOnReplacementFailure,
-} from "../../src/text/fallback.mjs";
+import __moduleDefault72 from "../../src/text/fallback.mjs";
+const createReplacementLoadFallback = __moduleDefault72.createReplacementLoadFallback;
+const preserveTextOnReplacementFailure = __moduleDefault72;
 
 describe("replacement fallback", () => {
   test("returns successful replacements with the default logger", async () => {

@@ -1,5 +1,6 @@
 import { describe, expect, test } from "@jest/globals";
-import { sleep } from "../../src/audio/delay.mjs";
+import __moduleDefault13 from "../../src/audio/delay.mjs";
+const sleep = __moduleDefault13;
 
 describe("audio delay", () => {
   test("resolves after the requested delay", async () => {

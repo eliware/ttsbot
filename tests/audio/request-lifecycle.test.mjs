@@ -1,6 +1,7 @@
 import { Readable } from "node:stream";
 import { expect, jest, test } from "@jest/globals";
-import { executeSpeechRequest } from "../../src/audio/request-lifecycle.mjs";
+import __moduleDefault23 from "../../src/audio/request-lifecycle.mjs";
+const executeSpeechRequest = __moduleDefault23;
 
 test("stores request state and returns a validated audio stream", async () => {
   const response = { body: Readable.from([Buffer.from("audio")]) };

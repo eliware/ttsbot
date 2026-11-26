@@ -1,5 +1,6 @@
 import { describe, expect, test } from "@jest/globals";
-import { hasRequiredSettings } from "../../src/config/required-settings.mjs";
+import __moduleDefault44 from "../../src/config/required-settings.mjs";
+const hasRequiredSettings = __moduleDefault44.hasRequiredSettings;
 
 describe("required settings validation", () => {
   test("requires the Discord ID, Discord token, and OpenAI key", () => {

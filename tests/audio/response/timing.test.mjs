@@ -1,5 +1,6 @@
 import { expect, test } from "@jest/globals";
-import { recordSpeechResponseTiming } from "../../../src/audio/response/timing.mjs";
+import __moduleDefault28 from "../../../src/audio/response/timing.mjs";
+const recordSpeechResponseTiming = __moduleDefault28;
 
 test("stores the response arrival time", () => {
   const metrics = {};

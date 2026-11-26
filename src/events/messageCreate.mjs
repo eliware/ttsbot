@@ -1,9 +1,15 @@
-import { ensureGuildState } from "../tts/state.mjs";
-import { enqueueSpeech } from "../tts/queue.mjs";
-import { createVoiceAssigner } from "../tts/voice/assignment.mjs";
-import { normalizeMessageContent } from "../discord/message/content.mjs";
-import { assignMessageVoice } from "../discord/message/voice.mjs";
-import { enqueueMessageForSpeech } from "../discord/message/queue.mjs";
+import __moduleDefault1 from "../tts/state.mjs";
+const ensureGuildState = __moduleDefault1;
+import __moduleDefault2 from "../tts/queue.mjs";
+const enqueueSpeech = __moduleDefault2;
+import __moduleDefault3 from "../tts/voice/assignment.mjs";
+const createVoiceAssigner = __moduleDefault3.createVoiceAssigner;
+import __moduleDefault4 from "../discord/message/content.mjs";
+const normalizeMessageContent = __moduleDefault4;
+import __moduleDefault5 from "../discord/message/voice.mjs";
+const assignMessageVoice = __moduleDefault5;
+import __moduleDefault6 from "../discord/message/queue.mjs";
+const enqueueMessageForSpeech = __moduleDefault6;
 
 export default async function ({ log }, message) {
   if (message.author.bot || !message.guildId) return;

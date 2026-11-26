@@ -1,15 +1,11 @@
-import { recordSpeechResponseTiming } from "./timing.mjs";
-import { logSpeechResponse } from "./log.mjs";
+import __moduleDefault29 from "./timing.mjs";
+const recordSpeechResponseTiming = __moduleDefault29;
+import __moduleDefault30 from "./log.mjs";
+const logSpeechResponse = __moduleDefault30;
 
-export function recordSpeechResponseMetrics({
-  metrics,
-  now,
-  receivedAt,
-  guildId,
-  userId,
-  hasBody,
-  log,
-}) {
+function recordSpeechResponseMetrics({ metrics, now, receivedAt, guildId, userId, hasBody, log }) {
   recordSpeechResponseTiming(metrics, now);
   logSpeechResponse({ log, metrics, receivedAt, guildId, userId, hasBody });
 }
+
+export default recordSpeechResponseMetrics;

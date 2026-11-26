@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { createLeaveAction } from "../../src/discord/leave.mjs";
+import __moduleDefault55 from "../../src/discord/leave.mjs";
+const createLeaveAction = __moduleDefault55;
 
 test("reports when there is no voice connection", async () => {
   const interaction = { guildId: "g", user: { id: "u" }, reply: jest.fn() };

@@ -1,4 +1,6 @@
-export function recordSpeechResponseTiming(metrics, now) {
+function recordSpeechResponseTiming(metrics, now) {
   metrics.responseReceivedAt = now();
   return metrics.responseReceivedAt;
 }
+
+export default recordSpeechResponseTiming;

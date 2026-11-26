@@ -1,10 +1,13 @@
-export function normalizeReplacementInput(text) {
+function normalizeReplacementInput(text) {
   return String(text);
 }
 
-export function applyReplacements(text, replacements) {
+function applyReplacements(text, replacements) {
   return replacements.reduce(
     (result, item) => result.replace(item.regex, item.replace),
     normalizeReplacementInput(text),
   );
 }
+
+Object.assign(normalizeReplacementInput, { applyReplacements });
+export default normalizeReplacementInput;

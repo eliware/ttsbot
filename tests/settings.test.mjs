@@ -1,5 +1,8 @@
 import { describe, expect, test } from "@jest/globals";
-import { loadUserSettings, saveUserSettings, userHasSettings } from "../src/settings.mjs";
+import __moduleDefault67 from "../src/settings.mjs";
+const loadUserSettings = __moduleDefault67;
+const saveUserSettings = __moduleDefault67.saveUserSettings;
+const userHasSettings = __moduleDefault67.userHasSettings;
 
 const guildId = `test-guild-${process.pid}`;
 const userId = `test-user-${process.pid}`;

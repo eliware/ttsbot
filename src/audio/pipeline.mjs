@@ -1,8 +1,9 @@
-import { createJitterBuffer } from "../jitterBuffer.mjs";
+import __moduleDefault8 from "../jitterBuffer.mjs";
+const createJitterBuffer = __moduleDefault8;
 import { createAudioResource, StreamType } from "@discordjs/voice";
 import { Resampler } from "@eliware/resampler";
 
-export function createAudioPipeline({
+function createAudioPipeline({
   createBuffer = createJitterBuffer,
   createResource = createAudioResource,
   streamType = StreamType,
@@ -23,3 +24,5 @@ export function createAudioPipeline({
     return { source, resampler, jitterBuffer, resource };
   };
 }
+
+export default createAudioPipeline;

@@ -1,4 +1,4 @@
-export function attachAudioStreamErrorHandlers({ source, resampler, log, onError }) {
+function attachAudioStreamErrorHandlers({ source, resampler, log, onError }) {
   const handleSourceError = (error) => {
     log.error("OpenAI TTS stream error", error);
     onError(error);
@@ -14,3 +14,5 @@ export function attachAudioStreamErrorHandlers({ source, resampler, log, onError
     resampler.removeListener("error", handleResamplerError);
   };
 }
+
+export default attachAudioStreamErrorHandlers;

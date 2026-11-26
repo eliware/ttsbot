@@ -1,4 +1,5 @@
-import { createInteractionLogger } from "../discord/interaction-log/logger.mjs";
+import __moduleDefault0 from "../discord/interaction-log/logger.mjs";
+const createInteractionLogger = __moduleDefault0;
 
 export default async function ({ client, log, commandHandlers, actions }, interaction) {
   const interactionLog = createInteractionLogger(log);

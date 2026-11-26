@@ -1,6 +1,7 @@
-import { clearGuildVoiceConnection } from "./connection-state.mjs";
+import __moduleDefault51 from "./connection-state.mjs";
+const clearGuildVoiceConnection = __moduleDefault51.clearGuildVoiceConnection;
 
-export async function handleJoinFailure({ error, connection, state, interaction, log }) {
+async function handleJoinFailure({ error, connection, state, interaction, log }) {
   log.error("Voice connection failed", error);
   connection.destroy();
   clearGuildVoiceConnection(state);
@@ -8,3 +9,5 @@ export async function handleJoinFailure({ error, connection, state, interaction,
     content: "Failed to connect to the voice channel. Please try /join again.",
   });
 }
+
+export default handleJoinFailure;

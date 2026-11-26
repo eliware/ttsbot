@@ -1,8 +1,12 @@
-import { requestSpeech } from "./retry.mjs";
-import { validateSpeechResponse } from "./response.mjs";
-import { isRetryableOpenAIError, openAIRetryDelay } from "../ttsPolicies.mjs";
+import __moduleDefault25 from "./retry.mjs";
+const requestSpeech = __moduleDefault25;
+import __moduleDefault26 from "./response.mjs";
+const validateSpeechResponse = __moduleDefault26;
+import __moduleDefault27 from "../ttsPolicies.mjs";
+const isRetryableOpenAIError = __moduleDefault27;
+const openAIRetryDelay = __moduleDefault27.openAIRetryDelay;
 
-export async function executeSpeechRequest({
+async function executeSpeechRequest({
   state,
   client,
   inputText,
@@ -56,3 +60,5 @@ export async function executeSpeechRequest({
   }
   return { audio, current, metrics };
 }
+
+export default executeSpeechRequest;

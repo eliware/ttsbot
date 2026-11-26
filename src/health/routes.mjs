@@ -1,4 +1,4 @@
-export function createHealthRequestHandler(getReady) {
+function createHealthRequestHandler(getReady) {
   return function handleHealthRequest(request, response) {
     if (request.method !== "GET") {
       response.writeHead(405, { allow: "GET" });
@@ -20,3 +20,5 @@ export function createHealthRequestHandler(getReady) {
     response.end();
   };
 }
+
+export default createHealthRequestHandler;

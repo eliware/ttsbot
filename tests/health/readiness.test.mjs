@@ -1,5 +1,6 @@
 import { describe, expect, test } from "@jest/globals";
-import { createHealthReadiness } from "../../src/health/readiness.mjs";
+import __moduleDefault62 from "../../src/health/readiness.mjs";
+const createHealthReadiness = __moduleDefault62;
 
 describe("health readiness state", () => {
   test("starts unready and accepts only true as ready", () => {

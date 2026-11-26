@@ -1,5 +1,8 @@
-import { logNodeWarning } from "./logger.mjs";
+import __moduleDefault101 from "./logger.mjs";
+const logNodeWarning = __moduleDefault101;
 
-export function registerNodeWarningListener({ processObject = process, log }) {
+function registerNodeWarningListener({ processObject = process, log }) {
   processObject.on("warning", (warning) => logNodeWarning(warning, log));
 }
+
+export default registerNodeWarningListener;

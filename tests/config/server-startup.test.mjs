@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { startConfiguredHealthServer } from "../../src/config/server-startup.mjs";
+import __moduleDefault45 from "../../src/config/server-startup.mjs";
+const startConfiguredHealthServer = __moduleDefault45;
 
 test("starts the health server on the configured port and local interface", async () => {
   const health = { start: jest.fn(async () => {}) };

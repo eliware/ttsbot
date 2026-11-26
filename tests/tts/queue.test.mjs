@@ -4,9 +4,11 @@ const state = { queue: [], playing: false };
 const processQueue = jest.fn(async () => {});
 const log = { debug: jest.fn(), error: jest.fn() };
 jest.unstable_mockModule("@eliware/common", () => ({ log }));
-jest.unstable_mockModule("../../src/tts/state.mjs", () => ({ ensureGuildState: () => state }));
-jest.unstable_mockModule("../../src/tts/processor.mjs", () => ({ processQueue }));
-const { enqueueSpeech } = await import("../../src/tts/queue.mjs");
+jest.unstable_mockModule("../../src/tts/state.mjs", () => ({ default: () => state }));
+jest.unstable_mockModule("../../src/tts/processor.mjs", () => ({
+  default: Object.assign(() => {}, { processQueue }),
+}));
+const { default: enqueueSpeech } = await import("../../src/tts/queue.mjs");
 
 afterEach(() => {
   state.queue = [];

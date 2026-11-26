@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { createHealthRequestHandler } from "../../src/health/routes.mjs";
+import __moduleDefault63 from "../../src/health/routes.mjs";
+const createHealthRequestHandler = __moduleDefault63;
 
 function response() {
   return { writeHead: jest.fn(), end: jest.fn() };

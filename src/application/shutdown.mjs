@@ -1,4 +1,4 @@
-export function createApplicationShutdown({
+function createApplicationShutdown({
   health,
   startupComplete,
   isStartupPending,
@@ -34,3 +34,5 @@ export function createApplicationShutdown({
   };
   return { shutdown, isShuttingDown: () => shuttingDown };
 }
+
+export default createApplicationShutdown;

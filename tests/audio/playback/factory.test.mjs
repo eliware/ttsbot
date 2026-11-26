@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { createPlaybackDependencies } from "../../../src/audio/playback/factory.mjs";
+import __moduleDefault20 from "../../../src/audio/playback/factory.mjs";
+const createPlaybackDependencies = __moduleDefault20;
 
 describe("playback dependency factory", () => {
   test("uses default playback dependencies", () => {

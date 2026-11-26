@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { requestSpeechOnce } from "../../src/audio/openai-request.mjs";
+import __moduleDefault16 from "../../src/audio/openai-request.mjs";
+const requestSpeechOnce = __moduleDefault16;
 
 test("passes speech API failures to the caller", async () => {
   const error = new Error("request failed");

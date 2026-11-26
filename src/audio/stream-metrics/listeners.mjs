@@ -1,4 +1,4 @@
-export function attachStreamMetricListeners({
+function attachStreamMetricListeners({
   source,
   resampler,
   metrics,
@@ -54,3 +54,5 @@ export function attachStreamMetricListeners({
     });
   });
 }
+
+export default attachStreamMetricListeners;

@@ -6,7 +6,7 @@ jest.unstable_mockModule("@eliware/common", () => ({
   log: {},
   path: () => "/repo",
 }));
-const { startDiscordClient } = await import("../src/discordClient.mjs");
+const { default: startDiscordClient } = await import("../src/discordClient.mjs");
 
 const previousToken = process.env.DISCORD_TOKEN;
 const previousClientId = process.env.DISCORD_CLIENT_ID;

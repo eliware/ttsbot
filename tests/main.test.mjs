@@ -13,11 +13,11 @@ jest.unstable_mockModule("@eliware/common", () => ({
   registerSignals: registerShutdownSignals,
 }));
 jest.unstable_mockModule("../src/warnings/listener.mjs", () => ({
-  registerNodeWarningListener: registerWarning,
+  default: registerWarning,
 }));
-jest.unstable_mockModule("../src/application.mjs", () => ({ startDiscordApplication }));
+jest.unstable_mockModule("../src/application.mjs", () => ({ default: startDiscordApplication }));
 
-const { startMain } = await import("../src/main.mjs");
+const { default: startMain } = await import("../src/main.mjs");
 
 const envKeys = ["DISCORD_CLIENT_ID", "DISCORD_TOKEN", "OPENAI_API_KEY"];
 const originalEnv = Object.fromEntries(envKeys.map((key) => [key, process.env[key]]));

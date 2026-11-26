@@ -1,4 +1,4 @@
-export async function enqueueMessageForSpeech({
+async function enqueueMessageForSpeech({
   enqueueSpeech,
   guildId,
   channelId,
@@ -11,3 +11,5 @@ export async function enqueueMessageForSpeech({
   log.debug("messageCreate enqueueing TTS", { guildId, channelId, userId, length: content.length });
   await enqueueSpeech(guildId, { text: content, userId, userTag, receivedAt });
 }
+
+export default enqueueMessageForSpeech;

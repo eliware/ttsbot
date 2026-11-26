@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { createInteractionLogger } from "../../../src/discord/interaction-log/logger.mjs";
+import __moduleDefault49 from "../../../src/discord/interaction-log/logger.mjs";
+const createInteractionLogger = __moduleDefault49;
 
 describe("interaction logging", () => {
   test("routes each log operation through its focused logger", () => {

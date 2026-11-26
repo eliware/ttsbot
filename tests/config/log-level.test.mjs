@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { configureLogLevel } from "../../src/config/log-level.mjs";
+import __moduleDefault43 from "../../src/config/log-level.mjs";
+const configureLogLevel = __moduleDefault43;
 
 describe("log level configuration", () => {
   test("keeps the logger level when no value is set", () => {

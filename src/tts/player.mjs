@@ -3,7 +3,7 @@ import { log as defaultLog } from "@eliware/common";
 
 const MAX_MISSED_AUDIO_FRAMES = 500;
 
-export function createGuildAudioPlayer({
+function createGuildAudioPlayer({
   guildId,
   createPlayer = createAudioPlayer,
   noSubscriberBehavior = NoSubscriberBehavior.Pause,
@@ -17,3 +17,5 @@ export function createGuildAudioPlayer({
   );
   return player;
 }
+
+export default createGuildAudioPlayer;

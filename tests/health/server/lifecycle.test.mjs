@@ -1,6 +1,7 @@
 import { EventEmitter } from "node:events";
 import { expect, jest, test } from "@jest/globals";
-import { createHealthServerLifecycle } from "../../../src/health/server/lifecycle.mjs";
+import __moduleDefault65 from "../../../src/health/server/lifecycle.mjs";
+const createHealthServerLifecycle = __moduleDefault65;
 
 function createServer() {
   const server = new EventEmitter();

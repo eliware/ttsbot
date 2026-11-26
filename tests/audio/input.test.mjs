@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { preparePlaybackInput } from "../../src/audio/input.mjs";
+import __moduleDefault15 from "../../src/audio/input.mjs";
+const preparePlaybackInput = __moduleDefault15;
 
 function harness({
   settings = { voice: "nova" },

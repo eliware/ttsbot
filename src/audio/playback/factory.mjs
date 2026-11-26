@@ -1,6 +1,9 @@
-import { createAudioPipeline } from "../pipeline.mjs";
-import { createOpenAIClient } from "../client.mjs";
-import { createJitterBuffer } from "../../jitterBuffer.mjs";
+import __moduleDefault15 from "../pipeline.mjs";
+const createAudioPipeline = __moduleDefault15;
+import __moduleDefault16 from "../client.mjs";
+const createOpenAIClient = __moduleDefault16;
+import __moduleDefault17 from "../../jitterBuffer.mjs";
+const createJitterBuffer = __moduleDefault17;
 import {
   createAudioResource,
   AudioPlayerStatus,
@@ -9,11 +12,14 @@ import {
   VoiceConnectionStatus,
 } from "@discordjs/voice";
 import { Resampler } from "@eliware/resampler";
-import { sleep } from "../delay.mjs";
-import { isRetryableOpenAIError, openAIRetryDelay } from "../../ttsPolicies.mjs";
+import __moduleDefault18 from "../delay.mjs";
+const sleep = __moduleDefault18;
+import __moduleDefault19 from "../../ttsPolicies.mjs";
+const isRetryableOpenAIError = __moduleDefault19;
+const openAIRetryDelay = __moduleDefault19.openAIRetryDelay;
 import { log as defaultLog } from "@eliware/common";
 
-export function createPlaybackDependencies(options = {}) {
+function createPlaybackDependencies(options = {}) {
   const {
     createClient,
     createBuffer = createJitterBuffer,
@@ -52,3 +58,5 @@ export function createPlaybackDependencies(options = {}) {
     getOpenAIClient: createOpenAIClient({ createClient }),
   };
 }
+
+export default createPlaybackDependencies;

@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { logSpeechResponse } from "../../../src/audio/response/log.mjs";
+import __moduleDefault25 from "../../../src/audio/response/log.mjs";
+const logSpeechResponse = __moduleDefault25;
 
 test("logs response timing with and without a Discord receive time", () => {
   const log = { debug: jest.fn() };

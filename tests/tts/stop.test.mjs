@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { createStopAction } from "../../src/tts/stop.mjs";
+import __moduleDefault88 from "../../src/tts/stop.mjs";
+const createStopAction = __moduleDefault88;
 
 describe("stop action", () => {
   test("clears the queue, stops the player, and cancels current audio", async () => {

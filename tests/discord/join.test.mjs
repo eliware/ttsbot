@@ -1,6 +1,8 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { createJoinAction } from "../../src/discord/join.mjs";
-import { createLeaveAction } from "../../src/discord/leave.mjs";
+import __moduleDefault53 from "../../src/discord/join.mjs";
+const createJoinAction = __moduleDefault53;
+import __moduleDefault54 from "../../src/discord/leave.mjs";
+const createLeaveAction = __moduleDefault54;
 
 const makeInteraction = () => ({
   guildId: "guild",

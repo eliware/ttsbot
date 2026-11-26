@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { cancelCurrent } from "../../src/tts/cancellation.mjs";
+import __moduleDefault79 from "../../src/tts/cancellation.mjs";
+const cancelCurrent = __moduleDefault79;
 
 describe("TTS cancellation", () => {
   test("aborts and destroys the current pipeline", () => {

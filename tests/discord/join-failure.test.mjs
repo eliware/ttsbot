@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { handleJoinFailure } from "../../src/discord/join-failure.mjs";
+import __moduleDefault52 from "../../src/discord/join-failure.mjs";
+const handleJoinFailure = __moduleDefault52;
 
 test("destroys the failed connection, clears state, and reports the error", async () => {
   const error = new Error("connection failed");

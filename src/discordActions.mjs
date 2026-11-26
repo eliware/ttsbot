@@ -1,10 +1,14 @@
-import { createVoiceSettingsAction } from "./discord/voice-settings.mjs";
-import { createJoinAction } from "./discord/join.mjs";
-import { createLeaveAction } from "./discord/leave.mjs";
-import { createPlaybackActions } from "./discord/playback.mjs";
-export { AVAILABLE_VOICES } from "./tts/voice/assignment.mjs";
+import __moduleDefault58 from "./discord/voice-settings.mjs";
+const createVoiceSettingsAction = __moduleDefault58;
+import __moduleDefault59 from "./discord/join.mjs";
+const createJoinAction = __moduleDefault59;
+import __moduleDefault60 from "./discord/leave.mjs";
+const createLeaveAction = __moduleDefault60;
+import __moduleDefault61 from "./discord/playback.mjs";
+const createPlaybackActions = __moduleDefault61;
+import AVAILABLE_VOICES from "./tts/voice/assignment.mjs";
 
-export function createDiscordActions({ log }) {
+function createDiscordActions({ log }) {
   const setVoice = createVoiceSettingsAction({ log });
   const join = createJoinAction({ log });
   const leave = createLeaveAction({ log });
@@ -16,3 +20,6 @@ export function createDiscordActions({ log }) {
     ...playback,
   };
 }
+
+Object.assign(AVAILABLE_VOICES, { createDiscordActions });
+export default AVAILABLE_VOICES;

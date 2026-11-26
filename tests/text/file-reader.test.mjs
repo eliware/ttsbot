@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { createReplacementFileReader } from "../../src/text/file-reader.mjs";
+import __moduleDefault73 from "../../src/text/file-reader.mjs";
+const createReplacementFileReader = __moduleDefault73;
 
 describe("replacement file reader", () => {
   test("reads the configured file as UTF-8 text", async () => {

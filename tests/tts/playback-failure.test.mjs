@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { logPlaybackFailure } from "../../src/tts/playback-failure.mjs";
+import __moduleDefault80 from "../../src/tts/playback-failure.mjs";
+const logPlaybackFailure = __moduleDefault80;
 
 test("logs playback failures", () => {
   const error = new Error("playback failed");

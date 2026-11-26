@@ -1,4 +1,4 @@
-export function logSpeechResponse({ log, metrics, receivedAt, guildId, userId, hasBody }) {
+function logSpeechResponse({ log, metrics, receivedAt, guildId, userId, hasBody }) {
   log.debug("OpenAI TTS response received", {
     guildId,
     userId,
@@ -8,3 +8,5 @@ export function logSpeechResponse({ log, metrics, receivedAt, guildId, userId, h
       receivedAt == null ? undefined : Math.round(metrics.responseReceivedAt - receivedAt),
   });
 }
+
+export default logSpeechResponse;

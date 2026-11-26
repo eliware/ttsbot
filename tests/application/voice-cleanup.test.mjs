@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { destroyGuildVoiceConnection } from "../../src/application/voice-cleanup.mjs";
+import __moduleDefault9 from "../../src/application/voice-cleanup.mjs";
+const destroyGuildVoiceConnection = __moduleDefault9;
 
 test("destroys a voice connection and clears stored state", () => {
   const connection = { destroy: jest.fn() };

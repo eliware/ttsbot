@@ -1,4 +1,4 @@
-export function createHealthServerLifecycle(server, { port, host }) {
+function createHealthServerLifecycle(server, { port, host }) {
   return {
     start() {
       return new Promise((resolve, reject) => {
@@ -23,3 +23,5 @@ export function createHealthServerLifecycle(server, { port, host }) {
     },
   };
 }
+
+export default createHealthServerLifecycle;

@@ -1,6 +1,9 @@
-import { cleanupCurrent } from "../../audioLifecycle.mjs";
+import __moduleDefault9 from "../../audioLifecycle.mjs";
+const cleanupCurrent = __moduleDefault9;
 
-export function cleanupPlayback({ state, current, responseBody }) {
+function cleanupPlayback({ state, current, responseBody }) {
   cleanupCurrent(current, { responseBody, abort: false });
   if (state.current === current) state.current = null;
 }
+
+export default cleanupPlayback;

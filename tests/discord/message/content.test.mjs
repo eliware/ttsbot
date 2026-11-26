@@ -1,5 +1,6 @@
 import { describe, expect, test } from "@jest/globals";
-import { normalizeMessageContent } from "../../../src/discord/message/content.mjs";
+import __moduleDefault56 from "../../../src/discord/message/content.mjs";
+const normalizeMessageContent = __moduleDefault56;
 
 describe("message content normalization", () => {
   test("trims valid message content", () => {

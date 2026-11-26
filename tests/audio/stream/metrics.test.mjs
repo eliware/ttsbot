@@ -1,6 +1,7 @@
 import { EventEmitter } from "node:events";
 import { describe, expect, test } from "@jest/globals";
-import { attachStreamMetrics } from "../../../src/audio/stream/metrics.mjs";
+import __moduleDefault33 from "../../../src/audio/stream/metrics.mjs";
+const attachStreamMetrics = __moduleDefault33;
 
 describe("audio stream metrics", () => {
   test("records source byte counts and first byte timing", () => {

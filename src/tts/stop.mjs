@@ -1,8 +1,10 @@
 import { log as defaultLog } from "@eliware/common";
-import { ensureGuildState } from "./state.mjs";
-import { stopGuildPlayer } from "./player-control.mjs";
+import __moduleDefault96 from "./state.mjs";
+const ensureGuildState = __moduleDefault96;
+import __moduleDefault97 from "./player-control.mjs";
+const stopGuildPlayer = __moduleDefault97;
 
-export function createStopAction({ getGuildState = ensureGuildState, log = defaultLog } = {}) {
+function createStopAction({ getGuildState = ensureGuildState, log = defaultLog } = {}) {
   return async function stopAndClear(guildId) {
     const state = getGuildState(guildId);
     log.debug("Stopping and clearing TTS", {
@@ -24,4 +26,7 @@ export function createStopAction({ getGuildState = ensureGuildState, log = defau
   };
 }
 
-export const stopAndClear = createStopAction();
+const stopAndClear = createStopAction();
+
+Object.assign(createStopAction, { stopAndClear });
+export default createStopAction;

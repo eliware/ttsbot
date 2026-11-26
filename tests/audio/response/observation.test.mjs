@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { observeSpeechResponse } from "../../../src/audio/response/observation.mjs";
+import __moduleDefault27 from "../../../src/audio/response/observation.mjs";
+const observeSpeechResponse = __moduleDefault27;
 
 test("records metrics when a response arrives", () => {
   const metrics = { requestStartedAt: 10 };

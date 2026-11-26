@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { createGuildState } from "../../src/tts/state-factory.mjs";
+import __moduleDefault86 from "../../src/tts/state-factory.mjs";
+const createGuildState = __moduleDefault86;
 
 describe("guild state factory", () => {
   test("creates initial guild state with an audio player", () => {

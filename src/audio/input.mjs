@@ -1,9 +1,12 @@
-import { loadUserSettings } from "../settings.mjs";
-import { replaceText as defaultReplaceText } from "../text/default-replacer.mjs";
+import __moduleDefault5 from "../settings.mjs";
+const loadUserSettings = __moduleDefault5;
+import __moduleDefault6 from "../text/default-replacer.mjs";
+const defaultReplaceText = __moduleDefault6;
 import { log as defaultLog } from "@eliware/common";
-import { validatePlaybackInput } from "./input-validation.mjs";
+import __moduleDefault7 from "./input-validation.mjs";
+const validatePlaybackInput = __moduleDefault7;
 
-export async function preparePlaybackInput({
+async function preparePlaybackInput({
   text,
   state,
   guildId,
@@ -30,3 +33,5 @@ export async function preparePlaybackInput({
   }
   return { inputText, voice: settings.voice || "coral" };
 }
+
+export default preparePlaybackInput;

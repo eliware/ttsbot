@@ -2,8 +2,8 @@ import { afterEach, describe, expect, jest, test } from "@jest/globals";
 
 const log = { info: jest.fn() };
 jest.unstable_mockModule("@eliware/common", () => ({ log }));
-const { createHealthServer } = await import("../src/healthServer.mjs");
-const { startHealthServer } = await import("../src/config/health/startup.mjs");
+const { default: createHealthServer } = await import("../src/healthServer.mjs");
+const { default: startHealthServer } = await import("../src/config/health/startup.mjs");
 
 const healthServers = [];
 afterEach(async () => {

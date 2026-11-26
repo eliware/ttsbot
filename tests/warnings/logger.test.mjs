@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { logNodeWarning } from "../../src/warnings/logger.mjs";
+import __moduleDefault95 from "../../src/warnings/logger.mjs";
+const logNodeWarning = __moduleDefault95;
 
 describe("Node warning logger", () => {
   test("suppresses filtered warnings", () => {

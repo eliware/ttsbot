@@ -1,4 +1,4 @@
-export function cleanupCurrent(current, { responseBody, abort = true } = {}) {
+function cleanupCurrent(current, { responseBody, abort = true } = {}) {
   if (!current) return;
   if (abort) {
     try {
@@ -22,9 +22,12 @@ export function cleanupCurrent(current, { responseBody, abort = true } = {}) {
   }
 }
 
-export function cancelResponseBody(responseBody) {
+function cancelResponseBody(responseBody) {
   try {
     if (typeof responseBody?.destroy === "function") responseBody.destroy();
     else responseBody?.cancel?.()?.catch?.(() => {});
   } catch {}
 }
+
+Object.assign(cleanupCurrent, { cancelResponseBody });
+export default cleanupCurrent;

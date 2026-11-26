@@ -1,5 +1,7 @@
 import { expect, jest, test } from "@jest/globals";
-import { cleanupGuildAudio, stopGuildAudio } from "../../src/application/audio-cleanup.mjs";
+import __moduleDefault7 from "../../src/application/audio-cleanup.mjs";
+const cleanupGuildAudio = __moduleDefault7;
+const stopGuildAudio = __moduleDefault7.stopGuildAudio;
 
 test("stops guild audio and destroys its voice connection", async () => {
   const connection = { destroy: jest.fn() };

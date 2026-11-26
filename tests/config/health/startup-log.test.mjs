@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { logHealthServerListening } from "../../../src/config/health/startup-log.mjs";
+import __moduleDefault40 from "../../../src/config/health/startup-log.mjs";
+const logHealthServerListening = __moduleDefault40;
 
 describe("health startup logger", () => {
   test("logs the bound host and port", () => {

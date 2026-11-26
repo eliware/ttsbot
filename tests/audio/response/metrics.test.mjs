@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { recordSpeechResponseMetrics } from "../../../src/audio/response/metrics.mjs";
+import __moduleDefault26 from "../../../src/audio/response/metrics.mjs";
+const recordSpeechResponseMetrics = __moduleDefault26;
 
 describe("speech response metrics", () => {
   test("records response timing", () => {

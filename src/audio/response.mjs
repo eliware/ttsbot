@@ -1,10 +1,14 @@
-import { toNodeReadable } from "./stream/converter.mjs";
-import { observeSpeechResponse } from "./response/observation.mjs";
-import { cancelResponseBody } from "../audioLifecycle.mjs";
-import { cancelAbortedSpeechResponse } from "./response/cancellation.mjs";
+import __moduleDefault32 from "./stream/converter.mjs";
+const toNodeReadable = __moduleDefault32;
+import __moduleDefault33 from "./response/observation.mjs";
+const observeSpeechResponse = __moduleDefault33;
+import __moduleDefault34 from "../audioLifecycle.mjs";
+const cancelResponseBody = __moduleDefault34.cancelResponseBody;
+import __moduleDefault35 from "./response/cancellation.mjs";
+const cancelAbortedSpeechResponse = __moduleDefault35;
 import { log as defaultLog } from "@eliware/common";
 
-export function validateSpeechResponse({
+function validateSpeechResponse({
   result,
   signal,
   receivedAt,
@@ -38,3 +42,5 @@ export function validateSpeechResponse({
   }
   return { response, source };
 }
+
+export default validateSpeechResponse;

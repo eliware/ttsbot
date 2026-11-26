@@ -1,11 +1,12 @@
 import { getVoiceConnection } from "@discordjs/voice";
-import { clearGuildVoiceConnection } from "./connection-state.mjs";
+import __moduleDefault55 from "./connection-state.mjs";
+const clearGuildVoiceConnection = __moduleDefault55.clearGuildVoiceConnection;
 
-const loadGuildState = async (guildId) =>
-  (await import("../tts/state.mjs")).ensureGuildState(guildId);
-const stopGuildAudio = async (guildId) => (await import("../tts/stop.mjs")).stopAndClear(guildId);
+const loadGuildState = async (guildId) => (await import("../tts/state.mjs")).default(guildId);
+const stopGuildAudio = async (guildId) =>
+  (await import("../tts/stop.mjs")).default.stopAndClear(guildId);
 
-export function createLeaveAction({
+function createLeaveAction({
   log,
   getConnection = getVoiceConnection,
   getGuildState = loadGuildState,
@@ -27,3 +28,5 @@ export function createLeaveAction({
     log.debug("Leave command completed", { guildId: interaction.guildId });
   };
 }
+
+export default createLeaveAction;

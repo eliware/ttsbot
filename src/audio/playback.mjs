@@ -1,10 +1,15 @@
-import { createPlaybackDependencies } from "./playback/factory.mjs";
-import { preparePlaybackInput } from "./input.mjs";
-import { executeSpeechRequest } from "./request-lifecycle.mjs";
-import { waitForPlayback } from "./playback/events.mjs";
-import { cleanupCurrent } from "../audioLifecycle.mjs";
+import __moduleDefault20 from "./playback/factory.mjs";
+const createPlaybackDependencies = __moduleDefault20;
+import __moduleDefault21 from "./input.mjs";
+const preparePlaybackInput = __moduleDefault21;
+import __moduleDefault22 from "./request-lifecycle.mjs";
+const executeSpeechRequest = __moduleDefault22;
+import __moduleDefault23 from "./playback/events.mjs";
+const waitForPlayback = __moduleDefault23;
+import __moduleDefault24 from "../audioLifecycle.mjs";
+const cleanupCurrent = __moduleDefault24;
 
-export function createPlayback(options = {}) {
+function createPlayback(options = {}) {
   const {
     buildPipeline,
     getOpenAIClient,
@@ -84,3 +89,5 @@ export function createPlayback(options = {}) {
     }
   };
 }
+
+export default createPlayback;

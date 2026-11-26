@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { createVoiceSettingsAction } from "../../src/discord/voice-settings.mjs";
+import __moduleDefault60 from "../../src/discord/voice-settings.mjs";
+const createVoiceSettingsAction = __moduleDefault60;
 
 describe("voice settings action", () => {
   test("saves the selected voice and replies to the user", async () => {

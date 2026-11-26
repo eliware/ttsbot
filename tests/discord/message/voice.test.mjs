@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { assignMessageVoice } from "../../../src/discord/message/voice.mjs";
+import __moduleDefault58 from "../../../src/discord/message/voice.mjs";
+const assignMessageVoice = __moduleDefault58;
 
 test("logs assignment failures without interrupting message handling", async () => {
   const error = new Error("assignment failed");

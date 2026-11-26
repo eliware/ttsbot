@@ -1,9 +1,9 @@
 const runQueueAction =
   (modulePath, name) =>
   (...args) =>
-    import(modulePath).then((actions) => actions[name](...args));
+    import(modulePath).then((actions) => actions.default[name](...args));
 
-export function createPlaybackActions({
+function createPlaybackActions({
   log,
   skip = runQueueAction("../tts/skip.mjs", "skipCurrent"),
   stop = runQueueAction("../tts/stop.mjs", "stopAndClear"),
@@ -28,3 +28,5 @@ export function createPlaybackActions({
     },
   };
 }
+
+export default createPlaybackActions;

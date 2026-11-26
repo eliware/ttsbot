@@ -1,5 +1,7 @@
 import { describe, expect, test } from "@jest/globals";
-import { ensureGuildState, getGuildStateIds } from "../../src/tts/state.mjs";
+import __moduleDefault87 from "../../src/tts/state.mjs";
+const ensureGuildState = __moduleDefault87;
+const getGuildStateIds = __moduleDefault87.getGuildStateIds;
 
 describe("guild state", () => {
   test("creates and reuses the state for a guild", () => {

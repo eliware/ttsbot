@@ -1,6 +1,6 @@
 import { createOpenAI } from "@eliware/openai";
 
-export function createOpenAIClient({
+function createOpenAIClient({
   createClient = createOpenAI,
   getApiKey = () => process.env.OPENAI_API_KEY,
 } = {}) {
@@ -10,3 +10,5 @@ export function createOpenAIClient({
     return client;
   };
 }
+
+export default createOpenAIClient;

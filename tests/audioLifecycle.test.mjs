@@ -1,5 +1,7 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { cancelResponseBody, cleanupCurrent } from "../src/audioLifecycle.mjs";
+import __moduleDefault36 from "../src/audioLifecycle.mjs";
+const cancelResponseBody = __moduleDefault36.cancelResponseBody;
+const cleanupCurrent = __moduleDefault36;
 
 describe("audio lifecycle cleanup", () => {
   test("handles missing resources and avoids destroying the shared response source", () => {

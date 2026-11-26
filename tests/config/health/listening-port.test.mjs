@@ -1,5 +1,6 @@
 import { describe, expect, test } from "@jest/globals";
-import { getListeningHealthPort } from "../../../src/config/health/listening-port.mjs";
+import __moduleDefault38 from "../../../src/config/health/listening-port.mjs";
+const getListeningHealthPort = __moduleDefault38;
 
 describe("health listening port", () => {
   test("uses the bound port when available", () => {

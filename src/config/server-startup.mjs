@@ -1,7 +1,9 @@
-import { createHealthServer } from "../healthServer.mjs";
-import { getHealthHost } from "./health/host.mjs";
+import __moduleDefault45 from "../healthServer.mjs";
+const createHealthServer = __moduleDefault45;
+import __moduleDefault46 from "./health/host.mjs";
+const getHealthHost = __moduleDefault46;
 
-export async function startConfiguredHealthServer(
+async function startConfiguredHealthServer(
   port,
   createServer = createHealthServer,
   host = getHealthHost(),
@@ -10,3 +12,5 @@ export async function startConfiguredHealthServer(
   await health.start();
   return health;
 }
+
+export default startConfiguredHealthServer;

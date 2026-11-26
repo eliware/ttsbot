@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { cancelAbortedSpeechResponse } from "../../../src/audio/response/cancellation.mjs";
+import __moduleDefault24 from "../../../src/audio/response/cancellation.mjs";
+const cancelAbortedSpeechResponse = __moduleDefault24;
 
 test("keeps a response when its signal is active", () => {
   const cancel = jest.fn();

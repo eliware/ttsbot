@@ -1,7 +1,10 @@
-import { loadUserSettings, saveUserSettings } from "../settings.mjs";
-import { AVAILABLE_VOICES } from "../tts/voice/assignment.mjs";
+import __moduleDefault56 from "../settings.mjs";
+const loadUserSettings = __moduleDefault56;
+const saveUserSettings = __moduleDefault56.saveUserSettings;
+import __moduleDefault57 from "../tts/voice/assignment.mjs";
+const AVAILABLE_VOICES = __moduleDefault57;
 
-export function createVoiceSettingsAction({
+function createVoiceSettingsAction({
   log,
   loadSettings = loadUserSettings,
   saveSettings = saveUserSettings,
@@ -28,3 +31,5 @@ export function createVoiceSettingsAction({
     });
   };
 }
+
+export default createVoiceSettingsAction;

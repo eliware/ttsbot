@@ -1,5 +1,6 @@
 import { describe, expect, test } from "@jest/globals";
-import { applyReplacements } from "../../src/text/applicator.mjs";
+import __moduleDefault68 from "../../src/text/applicator.mjs";
+const applyReplacements = __moduleDefault68.applyReplacements;
 
 describe("replacement applicator", () => {
   test("applies compiled rules in order", () => {

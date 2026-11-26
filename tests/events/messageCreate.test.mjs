@@ -7,18 +7,21 @@ const ensureGuildState = jest.fn();
 const enqueueSpeech = jest.fn();
 
 jest.unstable_mockModule("../../src/settings.mjs", () => ({
+  default: Object.assign(loadSettings, {
+    userHasSettings: hasSettings,
+    saveUserSettings: saveSettings,
+  }),
   userHasSettings: hasSettings,
-  loadUserSettings: loadSettings,
   saveUserSettings: saveSettings,
 }));
 jest.unstable_mockModule("../../src/tts/state.mjs", () => ({
-  ensureGuildState,
+  default: ensureGuildState,
 }));
 jest.unstable_mockModule("../../src/tts/queue.mjs", () => ({
-  enqueueSpeech,
+  default: enqueueSpeech,
 }));
 jest.unstable_mockModule("../../src/discordActions.mjs", () => ({
-  AVAILABLE_VOICES: ["alloy", "ash", "coral"],
+  default: ["alloy", "ash", "coral"],
 }));
 
 const { default: messageCreate } = await import("../../events/messageCreate.mjs");

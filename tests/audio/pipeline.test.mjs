@@ -2,7 +2,8 @@ import { EventEmitter } from "node:events";
 import { Readable } from "node:stream";
 import { describe, expect, jest, test } from "@jest/globals";
 import { Resampler } from "@eliware/resampler";
-import { createAudioPipeline } from "../../src/audio/pipeline.mjs";
+import __moduleDefault17 from "../../src/audio/pipeline.mjs";
+const createAudioPipeline = __moduleDefault17;
 
 class FakeStream extends EventEmitter {
   pipe(destination) {
