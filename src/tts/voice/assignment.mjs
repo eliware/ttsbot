@@ -6,6 +6,7 @@ import __moduleDefault100 from "./policy.mjs";
 const selectLeastUsedVoice = __moduleDefault100;
 import AVAILABLE_VOICES from "./voices.mjs";
 import recordVoiceAssignment from "./assignment-recording.mjs";
+import saveVoicePreference from "./preference.mjs";
 
 function createVoiceAssigner({
   hasSettings = userHasSettings,
@@ -22,9 +23,7 @@ function createVoiceAssigner({
       assignments: state.assignedVoices ?? {},
       random,
     });
-    const settings = await loadSettings(guildId, userId);
-    settings.voice = voice;
-    await saveSettings(guildId, userId, settings);
+    await saveVoicePreference({ guildId, userId, voice, loadSettings, saveSettings });
     recordVoiceAssignment(state, userId, voice);
   };
 }

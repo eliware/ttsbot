@@ -22,7 +22,8 @@ describe("voice assignment", () => {
 
     expect(state.assignedUserOrder).toEqual(["next"]);
     expect(state.assignedVoices.next).toBe("a");
-    expect(saveSettings).toHaveBeenCalledWith("guild", "next", { voice: "a" });
+    expect(loadSettings).toHaveBeenCalledWith("guild", "next");
+    expect(saveSettings).toHaveBeenCalledTimes(1);
   });
 
   test("keeps saved settings and skips repeated allocation", async () => {

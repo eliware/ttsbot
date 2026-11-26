@@ -1,5 +1,4 @@
-import __moduleDefault32 from "./stream/converter.mjs";
-const toNodeReadable = __moduleDefault32;
+import createResponseStream from "./response/stream.mjs";
 import cleanupResponseBody from "./response/cleanup.mjs";
 import __moduleDefault35 from "./response/cancellation.mjs";
 const cancelAbortedSpeechResponse = __moduleDefault35;
@@ -13,8 +12,8 @@ function validateSpeechResponse({ result, signal, guildId, userId, log = default
     log.error("OpenAI TTS response did not include an audio body");
     return null;
   }
-  const source = toNodeReadable(response.body);
-  if (!source || typeof source.pipe !== "function") {
+  const source = createResponseStream(response.body);
+  if (!source) {
     log.error("OpenAI TTS response body is not streamable");
     cleanupResponseBody(response.body);
     return null;
