@@ -1,5 +1,4 @@
-import __moduleDefault79 from "./fallback.mjs";
-const createReplacementLoadFallback = __moduleDefault79.createReplacementLoadFallback;
+import createReplacementLoadFallback from "./load-fallback.mjs";
 import __moduleDefault80 from "./cache.mjs";
 const createCachedLoader = __moduleDefault80;
 

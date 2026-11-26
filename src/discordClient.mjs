@@ -1,7 +1,6 @@
 import { createDiscord } from "@eliware/discord";
 import { log, path } from "@eliware/common";
-import __moduleDefault62 from "./discordActions.mjs";
-const createDiscordActions = __moduleDefault62.createDiscordActions;
+import createDiscordActions from "./discordActions.mjs";
 
 async function startDiscordClient() {
   if (!process.env.DISCORD_TOKEN) throw new Error("Missing DISCORD_TOKEN");

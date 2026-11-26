@@ -6,18 +6,7 @@ import __moduleDefault99 from "../assignment-state.mjs";
 const ensureAssignmentState = __moduleDefault99;
 import __moduleDefault100 from "./policy.mjs";
 const selectLeastUsedVoice = __moduleDefault100;
-
-const AVAILABLE_VOICES = [
-  "alloy",
-  "ash",
-  "coral",
-  "echo",
-  "fable",
-  "nova",
-  "onyx",
-  "sage",
-  "shimmer",
-];
+import AVAILABLE_VOICES from "./voices.mjs";
 
 function createVoiceAssigner({
   hasSettings = userHasSettings,
@@ -43,5 +32,4 @@ function createVoiceAssigner({
   };
 }
 
-Object.assign(AVAILABLE_VOICES, { createVoiceAssigner });
-export default AVAILABLE_VOICES;
+export default createVoiceAssigner;

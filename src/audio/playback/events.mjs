@@ -4,9 +4,8 @@ import __moduleDefault11 from "../stream/errors.mjs";
 const attachAudioStreamErrorHandlers = __moduleDefault11;
 import __moduleDefault12 from "../stream/metrics.mjs";
 const attachStreamMetrics = __moduleDefault12;
-import __moduleDefault13 from "./metrics.mjs";
-const logPlaybackIdle = __moduleDefault13.logPlaybackIdle;
-const logPlaybackStarted = __moduleDefault13;
+import logPlaybackIdle from "./idle-metrics.mjs";
+import logPlaybackStarted from "./start-metrics.mjs";
 import __moduleDefault14 from "./cleanup.mjs";
 const cleanupPlayback = __moduleDefault14;
 

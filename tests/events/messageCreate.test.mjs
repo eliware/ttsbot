@@ -20,10 +20,6 @@ jest.unstable_mockModule("../../src/tts/state.mjs", () => ({
 jest.unstable_mockModule("../../src/tts/queue.mjs", () => ({
   default: enqueueSpeech,
 }));
-jest.unstable_mockModule("../../src/discordActions.mjs", () => ({
-  default: ["alloy", "ash", "coral"],
-}));
-
 const { default: messageCreate } = await import("../../events/messageCreate.mjs");
 
 const log = { debug: jest.fn(), error: jest.fn() };

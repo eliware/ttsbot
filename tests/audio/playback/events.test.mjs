@@ -1,7 +1,6 @@
 import { EventEmitter } from "node:events";
 import { expect, jest, test } from "@jest/globals";
-import __moduleDefault19 from "../../../src/audio/playback/events.mjs";
-const waitForPlayback = __moduleDefault19;
+import waitForPlayback from "../../../src/audio/playback/events.mjs";
 
 test("tracks playback, reports underruns, and cleans resources on idle", async () => {
   const player = new EventEmitter();

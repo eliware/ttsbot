@@ -2,8 +2,7 @@ import { log } from "@eliware/common";
 import __moduleDefault81 from "./applicator.mjs";
 const applyReplacements = __moduleDefault81.applyReplacements;
 const normalizeReplacementInput = __moduleDefault81;
-import __moduleDefault82 from "./fallback.mjs";
-const preserveTextOnReplacementFailure = __moduleDefault82;
+import preserveTextOnReplacementFailure from "./fallback.mjs";
 
 function createTextReplacer({ loadReplacements, logger = log }) {
   return async function replaceText(text) {

@@ -1,8 +1,12 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import __moduleDefault89 from "../../../src/tts/voice/assignment.mjs";
-const createVoiceAssigner = __moduleDefault89.createVoiceAssigner;
+import createVoiceAssigner from "../../../src/tts/voice/assignment.mjs";
+import voices from "../../../src/tts/voice/voices.mjs";
 
 describe("voice assignment", () => {
+  test("provides the configured voice list", () => {
+    expect(voices).toContain("coral");
+  });
+
   test("assigns a voice and persists it", async () => {
     const loadSettings = jest.fn(async () => ({}));
     const saveSettings = jest.fn(async () => {});
