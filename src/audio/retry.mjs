@@ -39,6 +39,10 @@ async function requestSpeech({
       });
       try {
         await sleep(delayMs);
+        if (signal.aborted) {
+          log.debug("OpenAI TTS request aborted", { guildId, userId });
+          return { aborted: true };
+        }
       } catch (delayError) {
         log.error("OpenAI TTS retry delay failed", delayError);
         return { failed: true };

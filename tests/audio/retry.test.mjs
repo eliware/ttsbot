@@ -153,3 +153,28 @@ test("returns a handled failure when the retry delay rejects", async () => {
   expect(log.error).toHaveBeenCalledWith("OpenAI TTS retry delay failed", delayError);
   expect(create).toHaveBeenCalledTimes(1);
 });
+
+test("does not retry after cancellation during the retry delay", async () => {
+  const controller = new AbortController();
+  const create = jest.fn().mockRejectedValue({ status: 429 });
+  const log = { debug: jest.fn(), error: jest.fn(), warn: jest.fn() };
+
+  await expect(
+    requestSpeech({
+      client: { audio: { speech: { create } } },
+      input: "hello",
+      voice: "coral",
+      signal: controller.signal,
+      guildId: "guild",
+      userId: "user",
+      log,
+      sleep: async () => controller.abort(),
+    }),
+  ).resolves.toEqual({ aborted: true });
+
+  expect(create).toHaveBeenCalledTimes(1);
+  expect(log.debug).toHaveBeenCalledWith("OpenAI TTS request aborted", {
+    guildId: "guild",
+    userId: "user",
+  });
+});

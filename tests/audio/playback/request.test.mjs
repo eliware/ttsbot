@@ -42,3 +42,33 @@ test("does not create a client when playback input is invalid", async () => {
   ).resolves.toBeNull();
   expect(getOpenAIClient).not.toHaveBeenCalled();
 });
+
+test("does not request speech when skip cancels during input preparation", async () => {
+  const cancelCurrent = (await import("../../../src/tts/cancellation.mjs")).default;
+  let ready;
+  const readiness = new Promise((resolve) => {
+    ready = resolve;
+  });
+  const getOpenAIClient = jest.fn();
+  const state = { connection: {}, playbackGeneration: 0 };
+  const requestPromise = createPlaybackRequest({
+    state,
+    text: "hello",
+    guildId: "guild",
+    userId: "user",
+    receivedAt: 5,
+    getOpenAIClient,
+    log: { debug: jest.fn(), error: jest.fn(), warn: jest.fn() },
+    now: () => 10,
+    waitForState: () => readiness,
+    connectionStatus: { Ready: "ready" },
+    getUserSettings: async () => ({ voice: "coral" }),
+    replaceText: async (text) => text,
+    sleep: async () => {},
+  });
+
+  cancelCurrent(state);
+  ready();
+  await expect(requestPromise).resolves.toBeNull();
+  expect(getOpenAIClient).not.toHaveBeenCalled();
+});

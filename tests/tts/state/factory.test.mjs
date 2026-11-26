@@ -15,6 +15,7 @@ describe("guild state factory", () => {
       playing: false,
       stopping: false,
       queueGeneration: 0,
+      playbackGeneration: 0,
       processing: null,
       linkedTextChannelId: null,
       current: null,

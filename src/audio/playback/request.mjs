@@ -18,6 +18,7 @@ async function createPlaybackRequest({
   retryDelay,
   sleep,
 }) {
+  const playbackGeneration = state.playbackGeneration ?? 0;
   const input = await preparePlaybackInput({
     text,
     state,
@@ -29,7 +30,7 @@ async function createPlaybackRequest({
     replaceText,
     log,
   });
-  if (!input) return null;
+  if (!input || (state.playbackGeneration ?? 0) !== playbackGeneration) return null;
   return executeSpeechRequest({
     state,
     client: getOpenAIClient(),
