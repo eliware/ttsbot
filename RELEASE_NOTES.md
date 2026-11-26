@@ -7,6 +7,10 @@
 - Update dependencies and refresh the lockfile.
 - Use the Eliware CentOS Stream 10 Node.js 26 image for container builds.
 
+### Fixed
+
+- Keep common self-harm abbreviations unchanged during text-to-voice replacement.
+
 ## 15.1.2 — 2026-11-12
 
 ### Changed

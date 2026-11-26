@@ -74,13 +74,25 @@ Join a voice channel before you run `/join`. The bot rejects `/join` when the ca
 
 Discord localizes the `/help` command name and description. The response uses the locale files. If a translation is missing, the response uses English.
 
+## Events
+
+| Event               | Result                                                         |
+| ------------------- | -------------------------------------------------------------- |
+| `clientReady`       | The bot marks Discord startup as complete.                     |
+| `interactionCreate` | The bot runs known slash commands and logs unknown commands.   |
+| `messageCreate`     | The bot queues eligible messages from the linked text channel. |
+
+Members who can use application commands can run every listed command. No command requires a special server role. The caller must join a voice channel before using `/join`.
+
+The bot needs View Channels and Send Messages in the linked text channel. It needs View Channels, Connect, and Speak in the voice channel. Message reading requires the Message Content privileged intent.
+
 ## Message and voice behavior
 
 The bot speaks nonempty messages from the linked text channel. It ignores bot-authored messages and messages longer than 2,000 characters. It queues messages in first-in, first-out order for each server.
 
 Each server stores a voice selection for each user. The bot keeps selections in memory and removes them at startup. If no selection exists, the bot gives the user a voice with the fewest current users. The bot picks at random when some voices share that count. The default voice fallback is `coral`.
 
-Before each OpenAI request, ttsbot applies the word replacements in `replacements.json`. Each record has `search` and `replace` strings. The bot matches complete words without regard to letter case. Keep valid JSON in that file. The bot loads the list when first needed and caches it until startup.
+Before each OpenAI request, ttsbot applies the word replacements in `replacements.json`. Each record has `search` and `replace` strings. The bot matches complete words without regard to letter case. The bot does not expand the `kms` or `kys` abbreviations. Keep valid JSON in that file. The bot loads the list when first needed and caches it until startup.
 
 The bot requests PCM audio from OpenAI. It processes the returned audio as 24 kHz mono input and resamples it to 48 kHz stereo PCM for Discord playback. It retries HTTP 429 and server errors no more than three times, with 250 ms and 500 ms delays. The jitter buffer holds audio until it has buffered the configured number of milliseconds. Set `TTS_JITTER_BUFFER_MS=0` to disable that prebuffer.
 

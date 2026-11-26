@@ -37,12 +37,22 @@ describe("voice assignment", () => {
 
   test("keeps saved settings and skips repeated allocation", async () => {
     const hasSettings = jest.fn(async () => true);
+    const loadSettings = jest.fn(async () => ({ voice: "sage" }));
     const saveSettings = jest.fn();
     const state = {};
-    await createVoiceAssigner({ hasSettings, saveSettings })("guild", "user", state);
+    await createVoiceAssigner({ hasSettings, loadSettings, saveSettings })("guild", "user", state);
     expect(hasSettings).toHaveBeenCalledWith("guild", "user");
+    expect(state.assignedVoices.user).toBe("sage");
     expect(saveSettings).not.toHaveBeenCalled();
-    expect(state).toEqual({});
+  });
+
+  test("records the default voice for saved settings without a voice", async () => {
+    const state = {};
+    await createVoiceAssigner({
+      hasSettings: async () => true,
+      loadSettings: async () => ({}),
+    })("guild", "user", state);
+    expect(state.assignedVoices.user).toBe("coral");
   });
 
   test("does not mutate or save when no voices are available", async () => {

@@ -72,6 +72,7 @@ The GHCR package is public, so anyone can pull its version tags. The workflow bu
 
 Use `/help`, `/join`, `/leave`, `/voice`, `/skip`, and `/stop`.
 Read [command descriptions](docs/USER_GUIDE.md#use-slash-commands) for behavior and options.
+The [user guide](docs/USER_GUIDE.md#discord-access) lists command access, event behavior, intents, and required permissions.
 
 ## Events
 

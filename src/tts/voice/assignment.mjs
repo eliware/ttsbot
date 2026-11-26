@@ -18,7 +18,11 @@ function createVoiceAssigner({
   random = Math.random,
 } = {}) {
   return async function assignVoice(guildId, userId, state) {
-    if (await hasSettings(guildId, userId)) return;
+    if (await hasSettings(guildId, userId)) {
+      const settings = await loadSettings(guildId, userId);
+      recordVoiceAssignment(state, userId, settings.voice || "coral");
+      return;
+    }
     if (voices.length === 0) throw new RangeError("At least one voice is required");
     const savedAssignments = await getVoiceAssignments(guildId);
     const voice = selectLeastUsedVoice({
