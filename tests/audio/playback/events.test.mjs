@@ -53,6 +53,43 @@ test("tracks playback, reports underruns, and cleans resources on idle", async (
   expect(state.current).toBeNull();
 });
 
+test("removes playback listeners when player setup fails", async () => {
+  const player = new EventEmitter();
+  const setupError = new Error("player setup failed");
+  player.play = jest.fn(() => {
+    throw setupError;
+  });
+  const source = new EventEmitter();
+  const resampler = new EventEmitter();
+  const log = { debug: jest.fn(), warn: jest.fn(), error: jest.fn() };
+
+  await expect(
+    waitForPlayback({
+      source,
+      response: { body: null },
+      resampler,
+      jitterBuffer: new EventEmitter(),
+      resource: {},
+      player,
+      state: { current: {}, connection: null },
+      current: {},
+      metrics: { requestStartedAt: 1 },
+      receivedAt: null,
+      guildId: "g",
+      userId: "u",
+      AudioStatus: { Idle: "idle", Playing: "playing", Buffering: "buffering" },
+      log,
+      now: () => 2,
+    }),
+  ).rejects.toBe(setupError);
+
+  expect(player.listenerCount("idle")).toBe(0);
+  expect(player.listenerCount("playing")).toBe(0);
+  expect(player.listenerCount("buffering")).toBe(0);
+  expect(source.listenerCount("error")).toBe(0);
+  expect(resampler.listenerCount("error")).toBe(0);
+});
+
 test("cleans playback when no voice connection or audio data exists", async () => {
   const player = new EventEmitter();
   player.play = jest.fn();

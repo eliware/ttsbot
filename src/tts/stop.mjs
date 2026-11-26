@@ -3,6 +3,7 @@ import __moduleDefault96 from "./state.mjs";
 const ensureGuildState = __moduleDefault96;
 import __moduleDefault97 from "./player-control.mjs";
 const stopGuildPlayer = __moduleDefault97;
+import applyQueueStopPolicy from "./queue/stop-policy.mjs";
 
 function createStopAction({ getGuildState = ensureGuildState, log = defaultLog } = {}) {
   return async function stopAndClear(guildId) {
@@ -14,13 +15,12 @@ function createStopAction({ getGuildState = ensureGuildState, log = defaultLog }
       playerStatus: state.player.state.status,
     });
     state.stopping = true;
-    state.queueGeneration = (state.queueGeneration ?? 0) + 1;
-    state.queue = [];
+    applyQueueStopPolicy(state, { advanceGeneration: true });
     try {
       stopGuildPlayer(state);
       await state.processing;
     } finally {
-      state.queue = [];
+      applyQueueStopPolicy(state);
       state.stopping = false;
     }
   };

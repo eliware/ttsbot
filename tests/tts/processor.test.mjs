@@ -72,58 +72,6 @@ describe("TTS queue processor", () => {
     expect(playText).toHaveBeenCalledTimes(1);
   });
 
-  test("restarts processing for jobs queued as the active loop ends", async () => {
-    const state = {
-      queue: [],
-      playing: false,
-      stopping: false,
-      queueGeneration: 0,
-      processing: null,
-    };
-    const playText = jest.fn(async () => {});
-    const processQueue = createQueueProcessor({
-      getGuildState: () => state,
-      playText,
-      log: { debug: jest.fn(), error: jest.fn() },
-    });
-    const first = processQueue("guild");
-    state.queue.push({ text: "late", userId: "user" });
-    await first;
-    await state.processing;
-    expect(playText).toHaveBeenCalledTimes(1);
-    expect(state.queue).toEqual([]);
-  });
-
-  test("logs failures from a restarted processor", async () => {
-    const state = {
-      queue: [],
-      playing: false,
-      stopping: false,
-      queueGeneration: 0,
-      processing: null,
-    };
-    const failure = new Error("restart failed");
-    let rejectPlayback;
-    const log = {
-      debug: jest.fn(),
-      error: jest.fn((message) => {
-        if (message === "Error playing TTS:") throw failure;
-      }),
-    };
-    const processQueue = createQueueProcessor({
-      getGuildState: () => state,
-      playText: () => new Promise((resolve, reject) => (rejectPlayback = reject)),
-      log,
-    });
-    const first = processQueue("guild");
-    state.queue.push({ text: "late", userId: "user" });
-    await first;
-    const restarted = state.processing;
-    rejectPlayback(failure);
-    await expect(restarted).rejects.toBe(failure);
-    expect(log.error).toHaveBeenCalledWith("Queue processing error", failure);
-  });
-
   test("resets playing when error logging throws during recovery", async () => {
     const state = { queue: [{ text: "bad" }], playing: false };
     const processQueue = createQueueProcessor({

@@ -5,6 +5,7 @@ import __moduleDefault88 from "./state.mjs";
 const ensureGuildState = __moduleDefault88;
 import __moduleDefault89 from "./playback-failure.mjs";
 const logPlaybackFailure = __moduleDefault89;
+import trackQueueRecovery from "./queue/recovery.mjs";
 
 function createQueueProcessor({
   getGuildState = ensureGuildState,
@@ -41,14 +42,7 @@ function createQueueProcessor({
       }
     };
     const processing = process();
-    const tracked = processing.finally(() => {
-      state.processing = null;
-      if (!state.stopping && state.queue.length > 0) {
-        processQueue(guildId).catch((error) => log.error("Queue processing error", error));
-      }
-    });
-    state.processing = tracked;
-    return tracked;
+    return trackQueueRecovery({ processing, state, guildId, processQueue, log });
   };
 }
 
