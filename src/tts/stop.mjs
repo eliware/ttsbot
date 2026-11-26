@@ -22,7 +22,13 @@ function createStopAction({ getGuildState = ensureGuildState, log = defaultLog }
       } catch (error) {
         log.error("Failed to stop current TTS player", error);
       }
-      while (state.processing) await state.processing;
+      while (state.processing) {
+        try {
+          await state.processing;
+        } catch (error) {
+          log.error("Queue processing failed during stop", error);
+        }
+      }
     } finally {
       applyQueueStopPolicy(state);
       state.stopping = false;

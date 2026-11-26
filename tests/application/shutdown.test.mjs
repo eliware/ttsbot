@@ -32,9 +32,9 @@ function makeShutdown({ client = {}, startupPending = false, healthError, discor
   };
 }
 
-test("skips Discord cleanup when the client is absent", async () => {
+test("cleans audio state but skips Discord shutdown when the client is absent", async () => {
   const value = makeShutdown({ client: null });
   await value.shutdown.shutdown();
-  expect(value.cleanupAudio).not.toHaveBeenCalled();
+  expect(value.cleanupAudio).toHaveBeenCalledTimes(1);
   expect(value.shutdownDiscord).not.toHaveBeenCalled();
 });

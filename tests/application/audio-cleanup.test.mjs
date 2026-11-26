@@ -23,3 +23,16 @@ test("cleans each cached or active guild once", async () => {
   expect(guildIds).toEqual(["cached", "active", "stale"]);
   expect(getVoiceConnection).toHaveBeenCalledTimes(3);
 });
+
+test("cleans active guilds when the Discord client is absent", async () => {
+  const cleaned = [];
+  await cleanupGuildAudio({
+    client: null,
+    stopAndClear: async (guildId) => cleaned.push(guildId),
+    getVoiceConnection: () => null,
+    ensureGuildState: () => ({ connection: null }),
+    getGuildStateIds: () => ["active"],
+    log: { error: jest.fn() },
+  });
+  expect(cleaned).toEqual(["active"]);
+});

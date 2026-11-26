@@ -21,8 +21,8 @@ function createApplicationShutdown({
           log.warn("Health server shutdown failed", error);
         }
         if (waitForStartup) await startupComplete;
-        if (!getClient()) return;
         await cleanupAudio();
+        if (!getClient()) return;
         try {
           await getDiscordShutdown()();
         } catch (error) {

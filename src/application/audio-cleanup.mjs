@@ -10,7 +10,7 @@ async function cleanupGuildAudio({
   getGuildStateIds = getActiveGuildStateIds,
   log,
 }) {
-  const guildIds = new Set([...client.guilds.cache.keys(), ...getGuildStateIds()]);
+  const guildIds = new Set([...(client?.guilds?.cache?.keys?.() ?? []), ...getGuildStateIds()]);
   for (const guildId of guildIds) {
     await cleanupGuildVoice({ guildId, stopAndClear, getVoiceConnection, ensureGuildState, log });
   }

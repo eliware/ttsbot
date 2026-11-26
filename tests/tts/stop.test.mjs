@@ -24,6 +24,26 @@ describe("stop action", () => {
     expect(log.error).toHaveBeenCalledWith("Failed to stop current TTS player", error);
   });
 
+  test("completes stop when queue processing rejects", async () => {
+    const error = new Error("processor failed");
+    const state = {
+      queue: [{ text: "queued" }],
+      current: null,
+      player: { state: { status: "idle" }, stop: jest.fn() },
+      processing: null,
+    };
+    state.processing = Promise.reject(error).finally(() => {
+      state.processing = null;
+    });
+    const log = { debug: jest.fn(), error: jest.fn() };
+    await expect(
+      createStopAction({ getGuildState: () => state, log })("guild"),
+    ).resolves.toBeUndefined();
+    expect(state.queue).toEqual([]);
+    expect(state.stopping).toBe(false);
+    expect(log.error).toHaveBeenCalledWith("Queue processing failed during stop", error);
+  });
+
   test("clears the queue, stops the player, and cancels current audio", async () => {
     const current = { controller: { abort: jest.fn() } };
     const state = {
