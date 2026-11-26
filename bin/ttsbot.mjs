@@ -3,5 +3,5 @@
 import dotenv from "dotenv";
 
 dotenv.config({ quiet: true });
-const { startMain } = await import("../src/main.mjs");
+const { default: startMain } = await import("../src/main.mjs");
 await startMain();
