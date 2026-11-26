@@ -2,10 +2,11 @@ import shouldLogBufferUnderrun from "./underrun-policy.mjs";
 import attachPlaybackListeners from "./listeners.mjs";
 import __moduleDefault11 from "../stream/errors.mjs";
 const attachAudioStreamErrorHandlers = __moduleDefault11;
-import logPlaybackIdle from "./stream-state.mjs";
+import logPlaybackIdle from "./stream/state.mjs";
 import logPlaybackStarted from "./start-metrics.mjs";
 import __moduleDefault14 from "./cleanup.mjs";
 const cleanupPlayback = __moduleDefault14;
+import createPlaybackStreamErrorHandler from "./stream/error.mjs";
 
 function waitForPlayback({
   source,
@@ -49,15 +50,7 @@ function waitForPlayback({
       cleanupPlayback({ state, current, responseBody: response.body });
       resolve();
     };
-    const onStreamError = () => {
-      try {
-        player.stop(true);
-      } catch (error) {
-        log.error("Discord audio player stop failed after a stream error", error);
-      } finally {
-        onIdle();
-      }
-    };
+    const onStreamError = createPlaybackStreamErrorHandler({ player, onIdle, log });
     const onBuffering = () => {
       if (shouldLogBufferUnderrun(metrics.playbackFirstByteAt != null))
         log.warn("Discord audio buffer underrun", { guildId, userId });

@@ -4,10 +4,7 @@ import __moduleDefault21 from "./input.mjs";
 const preparePlaybackInput = __moduleDefault21;
 import __moduleDefault22 from "./request-lifecycle.mjs";
 const executeSpeechRequest = __moduleDefault22;
-import __moduleDefault23 from "./playback/events.mjs";
-const waitForPlayback = __moduleDefault23;
-import attachStreamMetrics from "./stream/metrics.mjs";
-import cleanupPlaybackFailure from "./playback/failure-cleanup.mjs";
+import runPlayback from "./playback/run.mjs";
 
 function createPlayback(options = {}) {
   const {
@@ -61,42 +58,20 @@ function createPlayback(options = {}) {
       metrics,
     } = request;
 
-    try {
-      const { resampler, jitterBuffer, resource } = buildPipeline(source);
-      const getAudioBytes = attachStreamMetrics({
-        source,
-        resampler,
-        metrics,
-        receivedAt,
-        guildId,
-        userId,
-        log: logger,
-        now,
-      });
-      const player = state.player;
-      Object.assign(current, { player, resource, source, resampler, jitterBuffer });
-      return await waitForPlayback({
-        source,
-        jitterBuffer,
-        response,
-        resampler,
-        resource,
-        player,
-        state,
-        current,
-        metrics,
-        getAudioBytes,
-        receivedAt,
-        guildId,
-        userId,
-        AudioStatus,
-        log: logger,
-        now,
-      });
-    } catch (error) {
-      cleanupPlaybackFailure({ current, state, responseBody: response.body });
-      throw error;
-    }
+    return runPlayback({
+      buildPipeline,
+      source,
+      response,
+      current,
+      state,
+      metrics,
+      receivedAt,
+      guildId,
+      userId,
+      AudioStatus,
+      log: logger,
+      now,
+    });
   };
 }
 
