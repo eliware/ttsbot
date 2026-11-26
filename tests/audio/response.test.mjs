@@ -3,9 +3,6 @@ import validateSpeechResponse from "../../src/audio/response.mjs";
 
 const base = () => ({
   signal: new AbortController().signal,
-  receivedAt: 50,
-  metrics: { requestStartedAt: 10 },
-  now: () => 30,
   guildId: "guild",
   userId: "user",
   log: { debug: jest.fn(), error: jest.fn() },
@@ -21,11 +18,7 @@ describe("speech response validation", () => {
     const body = { pipe: jest.fn() };
     const result = validateSpeechResponse({ ...deps, result: { response: { body } } });
     expect(result.source).toBe(body);
-    expect(deps.metrics.responseReceivedAt).toBe(30);
-    expect(deps.log.debug).toHaveBeenCalledWith(
-      "OpenAI TTS response received",
-      expect.objectContaining({ hasBody: true }),
-    );
+    expect(deps.log.debug).not.toHaveBeenCalled();
   });
 
   test("stops for failed results and missing bodies", () => {

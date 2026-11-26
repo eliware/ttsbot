@@ -1,32 +1,13 @@
 import __moduleDefault32 from "./stream/converter.mjs";
 const toNodeReadable = __moduleDefault32;
-import observeSpeechResponse from "./response/observer.mjs";
 import cancelResponseBody from "./response/body-cancellation.mjs";
 import __moduleDefault35 from "./response/cancellation.mjs";
 const cancelAbortedSpeechResponse = __moduleDefault35;
 import { log as defaultLog } from "@eliware/common";
 
-function validateSpeechResponse({
-  result,
-  signal,
-  receivedAt,
-  metrics,
-  now,
-  guildId,
-  userId,
-  log = defaultLog,
-}) {
+function validateSpeechResponse({ result, signal, guildId, userId, log = defaultLog }) {
   if (result.aborted || result.failed) return null;
   const response = result.response;
-  observeSpeechResponse({
-    metrics,
-    now,
-    receivedAt,
-    guildId,
-    userId,
-    hasBody: Boolean(response?.body),
-    log,
-  });
   if (cancelAbortedSpeechResponse({ response, signal, guildId, userId, log })) return null;
   if (!response?.body) {
     log.error("OpenAI TTS response did not include an audio body");

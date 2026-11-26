@@ -5,6 +5,7 @@ const validateSpeechResponse = __moduleDefault26;
 import __moduleDefault27 from "../ttsPolicies.mjs";
 const isRetryableOpenAIError = __moduleDefault27;
 const openAIRetryDelay = __moduleDefault27.openAIRetryDelay;
+import observeSpeechResponse from "./response/observer.mjs";
 
 async function executeSpeechRequest({
   state,
@@ -44,12 +45,10 @@ async function executeSpeechRequest({
     openAIRetryDelay: retryDelay,
     sleep,
   });
+  observeSpeechResponse({ result, metrics, now, receivedAt, guildId, userId, log });
   const audio = validateSpeechResponse({
     result,
     signal: controller.signal,
-    receivedAt,
-    metrics,
-    now,
     guildId,
     userId,
     log,

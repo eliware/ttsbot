@@ -5,12 +5,12 @@ test("records and logs response timing", () => {
   const metrics = { requestStartedAt: 10 };
   const log = { debug: jest.fn() };
   observeSpeechResponse({
+    result: { response: { body: {} } },
     metrics,
     now: () => 30,
     receivedAt: 20,
     guildId: "g",
     userId: "u",
-    hasBody: true,
     log,
   });
   expect(metrics.responseReceivedAt).toBe(30);
@@ -21,4 +21,20 @@ test("records and logs response timing", () => {
     requestMs: 20,
     discordToOpenAIResponseMs: 10,
   });
+});
+
+test.each([{ aborted: true }, { failed: true }])("skips failed response results", (result) => {
+  const metrics = { requestStartedAt: 10 };
+  const log = { debug: jest.fn() };
+  observeSpeechResponse({
+    result,
+    metrics,
+    now: () => 30,
+    receivedAt: 20,
+    guildId: "g",
+    userId: "u",
+    log,
+  });
+  expect(metrics.responseReceivedAt).toBeUndefined();
+  expect(log.debug).not.toHaveBeenCalled();
 });

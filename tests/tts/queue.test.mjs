@@ -28,9 +28,10 @@ test("adds speech to the queue and starts idle playback", async () => {
   );
 });
 
-test("does not start another processor while the guild is playing", async () => {
+test("queues speech without starting an active guild processor", async () => {
   state.playing = true;
   await enqueueSpeech("g", { userId: "u", text: "hello" });
+  expect(state.queue).toEqual([{ userId: "u", text: "hello" }]);
   expect(processQueue).not.toHaveBeenCalled();
 });
 
