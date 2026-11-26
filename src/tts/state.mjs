@@ -1,7 +1,7 @@
-import __moduleDefault95 from "./state-factory.mjs";
+import __moduleDefault95 from "./state/factory.mjs";
 const createGuildState = __moduleDefault95;
-
-const guildStates = new Map();
+import getGuildStateRegistry from "./state/registry.mjs";
+const guildStates = getGuildStateRegistry();
 
 function ensureGuildState(guildId) {
   if (!guildStates.has(guildId)) {
@@ -10,9 +10,5 @@ function ensureGuildState(guildId) {
   return guildStates.get(guildId);
 }
 
-function getGuildStateIds() {
-  return [...guildStates.keys()];
-}
-
-Object.assign(ensureGuildState, { getGuildStateIds });
+Object.assign(ensureGuildState, { getGuildStateIds: getGuildStateRegistry.getGuildStateIds });
 export default ensureGuildState;

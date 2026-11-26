@@ -1,6 +1,6 @@
 import __moduleDefault32 from "./stream/converter.mjs";
 const toNodeReadable = __moduleDefault32;
-import cancelResponseBody from "./response/body-cancellation.mjs";
+import cleanupResponseBody from "./response/cleanup/cleanup.mjs";
 import __moduleDefault35 from "./response/cancellation.mjs";
 const cancelAbortedSpeechResponse = __moduleDefault35;
 import { log as defaultLog } from "@eliware/common";
@@ -16,7 +16,7 @@ function validateSpeechResponse({ result, signal, guildId, userId, log = default
   const source = toNodeReadable(response.body);
   if (!source || typeof source.pipe !== "function") {
     log.error("OpenAI TTS response body is not streamable");
-    cancelResponseBody(response.body);
+    cleanupResponseBody(response.body);
     return null;
   }
   return { response, source };

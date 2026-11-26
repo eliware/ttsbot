@@ -1,6 +1,7 @@
 import { expect, jest, test } from "@jest/globals";
 import __moduleDefault24 from "../../../src/audio/response/cancellation.mjs";
 const cancelAbortedSpeechResponse = __moduleDefault24;
+import validateSpeechResponse from "../../../src/audio/response.mjs";
 
 test("keeps a response when its signal is active", () => {
   const cancel = jest.fn();
@@ -48,4 +49,21 @@ test("handles an aborted response without a body", () => {
     }),
   ).toBe(true);
   expect(log.debug).toHaveBeenCalledTimes(1);
+});
+
+test("rejects and cleans a response when its request signal is aborted", () => {
+  const deps = new AbortController();
+  deps.abort();
+  const cancel = jest.fn();
+  const log = { debug: jest.fn(), error: jest.fn() };
+  expect(
+    validateSpeechResponse({
+      result: { response: { body: { pipe: jest.fn(), cancel } } },
+      signal: deps.signal,
+      guildId: "guild",
+      userId: "user",
+      log,
+    }),
+  ).toBeNull();
+  expect(cancel).toHaveBeenCalledTimes(1);
 });

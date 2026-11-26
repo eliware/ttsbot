@@ -1,3 +1,5 @@
+import cleanupResponseBody from "./audio/response/cleanup/cleanup.mjs";
+
 function cleanupCurrent(current, { responseBody, abort = true } = {}) {
   if (!current) return;
   if (abort) {
@@ -14,8 +16,7 @@ function cleanupCurrent(current, { responseBody, abort = true } = {}) {
   try {
     current.jitterBuffer?.destroy?.();
   } catch {}
-  if (responseBody !== current.source) cancelResponseBody(responseBody);
+  if (responseBody !== current.source) cleanupResponseBody(responseBody);
 }
 
 export default cleanupCurrent;
-import cancelResponseBody from "./audio/response/body-cancellation.mjs";

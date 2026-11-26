@@ -2,11 +2,10 @@ import __moduleDefault98 from "../../settings.mjs";
 const userHasSettings = __moduleDefault98.userHasSettings;
 const loadUserSettings = __moduleDefault98;
 const saveUserSettings = __moduleDefault98.saveUserSettings;
-import __moduleDefault99 from "../assignment-state.mjs";
-const ensureAssignmentState = __moduleDefault99;
 import __moduleDefault100 from "./policy.mjs";
 const selectLeastUsedVoice = __moduleDefault100;
 import AVAILABLE_VOICES from "./voices.mjs";
+import recordVoiceAssignment from "./assignment-recording.mjs";
 
 function createVoiceAssigner({
   hasSettings = userHasSettings,
@@ -26,9 +25,7 @@ function createVoiceAssigner({
     const settings = await loadSettings(guildId, userId);
     settings.voice = voice;
     await saveSettings(guildId, userId, settings);
-    ensureAssignmentState(state);
-    if (!state.assignedUserOrder.includes(userId)) state.assignedUserOrder.push(userId);
-    state.assignedVoices[userId] = voice;
+    recordVoiceAssignment(state, userId, voice);
   };
 }
 
