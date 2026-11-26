@@ -92,7 +92,9 @@ The bot speaks nonempty messages from the linked text channel. It ignores bot-au
 
 Each server stores a voice selection for each user. The bot keeps selections in memory and removes them at startup. If no selection exists, the bot gives the user a voice with the fewest current users. The bot picks at random when some voices share that count. The default voice fallback is `coral`.
 
-Before each OpenAI request, ttsbot applies the word replacements in `replacements.json`. Each record has `search` and `replace` strings. The bot matches complete words without regard to letter case. The bot does not expand the `kms` or `kys` abbreviations. Keep valid JSON in that file. The bot loads the list when first needed and caches it until startup.
+Before each OpenAI request, ttsbot applies the word replacements in `replacements.json`. Each record has `search` and `replace` strings. The bot matches complete words without regard to letter case. The bot applies rules in listed order, and later rules can match text that earlier rules add.
+
+The bot does not expand the `kms` or `kys` abbreviations. Keep valid JSON in that file. The bot loads the list when first needed and caches it until startup.
 
 The bot requests PCM audio from OpenAI. It processes the returned audio as 24 kHz mono input and resamples it to 48 kHz stereo PCM for Discord playback. It retries HTTP 429 and server errors no more than three times, with 250 ms and 500 ms delays. The jitter buffer holds audio until it has buffered the configured number of milliseconds. Set `TTS_JITTER_BUFFER_MS=0` to disable that prebuffer.
 

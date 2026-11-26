@@ -37,6 +37,35 @@ test("removes playback listeners when player setup fails", async () => {
   expect(resampler.listenerCount("error")).toBe(0);
 });
 
+test("preserves stream attachment errors during setup", async () => {
+  const error = new Error("stream listener setup failed");
+  const source = {
+    on: () => {
+      throw error;
+    },
+  };
+  await expect(
+    waitForPlayback({
+      source,
+      response: { body: null },
+      resampler: {},
+      jitterBuffer: {},
+      resource: {},
+      player: { on: jest.fn(), removeListener: jest.fn(), play: jest.fn() },
+      state: { current: {}, connection: null },
+      current: {},
+      metrics: { requestStartedAt: 1 },
+      getAudioBytes: () => 0,
+      receivedAt: null,
+      guildId: "g",
+      userId: "u",
+      AudioStatus: { Idle: "idle", Playing: "playing", Buffering: "buffering" },
+      log: { debug: jest.fn(), warn: jest.fn(), error: jest.fn() },
+      now: () => 2,
+    }),
+  ).rejects.toBe(error);
+});
+
 test("cleans playback when no voice connection or audio data exists", async () => {
   const player = new EventEmitter();
   player.play = jest.fn();

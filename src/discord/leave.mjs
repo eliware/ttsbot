@@ -21,7 +21,11 @@ function createLeaveAction({
     const connection = getConnection(interaction.guildId);
     if (!connection)
       return interaction.reply({ content: "I am not in a voice channel.", flags: 64 });
-    await stopAndClear(interaction.guildId);
+    try {
+      await stopAndClear(interaction.guildId);
+    } catch (error) {
+      log.error?.("Failed to stop guild audio before leave", error);
+    }
     connection.destroy();
     clearGuildVoiceConnection(state, { clearQueue: true });
     await interaction.reply("Left the voice channel and cleared state.");

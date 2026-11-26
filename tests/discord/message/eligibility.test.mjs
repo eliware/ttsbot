@@ -26,5 +26,11 @@ test("rejects bot, direct, unlinked, and empty messages", () => {
     null,
   );
   expect(getEligibleMessage({ message: { ...message, content: "  " }, getGuildState })).toBe(null);
+  expect(
+    getEligibleMessage({
+      message: { ...message, content: `${" ".repeat(2001)}hello` },
+      getGuildState,
+    }),
+  ).toBe(null);
   expect(getGuildState).toHaveBeenCalledTimes(2);
 });

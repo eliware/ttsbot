@@ -6,6 +6,7 @@ import isAllowedMessageContent from "./content-policy.mjs";
 
 function getEligibleMessage({ message, getGuildState = ensureGuildState }) {
   if (message.author.bot || !message.guildId) return null;
+  if (message.content?.length > 2000) return null;
   const state = getGuildState(message.guildId);
   if (!state.linkedTextChannelId || message.channelId !== state.linkedTextChannelId) return null;
   const content = normalizeMessageContent(message.content);

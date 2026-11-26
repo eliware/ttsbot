@@ -12,12 +12,16 @@ function createStopAction({ getGuildState = ensureGuildState, log = defaultLog }
       guildId,
       queueLength: state.queue.length,
       hasCurrent: Boolean(state.current),
-      playerStatus: state.player.state.status,
+      playerStatus: state.player?.state?.status,
     });
     state.stopping = true;
     applyQueueStopPolicy(state, { advanceGeneration: true });
     try {
-      stopGuildPlayer(state);
+      try {
+        stopGuildPlayer(state);
+      } catch (error) {
+        log.error("Failed to stop current TTS player", error);
+      }
       while (state.processing) await state.processing;
     } finally {
       applyQueueStopPolicy(state);

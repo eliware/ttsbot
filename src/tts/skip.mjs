@@ -11,7 +11,7 @@ function createSkipAction({ getGuildState = ensureGuildState, log = defaultLog }
       guildId,
       queueLength: state.queue.length,
       hasCurrent: Boolean(state.current),
-      playerStatus: state.player.state.status,
+      playerStatus: state.player?.state?.status,
     });
     stopGuildPlayer(state);
   };

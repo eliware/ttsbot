@@ -33,7 +33,7 @@ function waitForPlayback({
     const onIdle = () => {
       if (settled) return;
       settled = true;
-      removeStreamErrorHandlers();
+      removeStreamErrorHandlers?.();
       removePlaybackListeners();
       logPlaybackIdle({
         metrics,
@@ -75,7 +75,7 @@ function waitForPlayback({
       if (state.connection) state.connection.subscribe(player);
       player.play(resource);
     } catch (error) {
-      removeStreamErrorHandlers();
+      removeStreamErrorHandlers?.();
       removePlaybackListeners?.();
       reject(error);
     }
