@@ -22,6 +22,13 @@ describe("replacement loader", () => {
     expect(loadReplacementRules).toHaveBeenCalledTimes(1);
   });
 
+  test("preserves an absent result from the rule loader", async () => {
+    const loadReplacementRules = jest.fn(async () => undefined);
+    const loadReplacements = createReplacementLoader({ loadReplacementRules });
+    await expect(loadReplacements()).resolves.toBeUndefined();
+    expect(loadReplacementRules).toHaveBeenCalledTimes(1);
+  });
+
   test("retries after a temporary replacement-file failure", async () => {
     const readReplacements = jest
       .fn()
