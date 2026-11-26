@@ -3,7 +3,7 @@ import __moduleDefault11 from "../stream/errors.mjs";
 const attachAudioStreamErrorHandlers = __moduleDefault11;
 import __moduleDefault12 from "../stream/metrics.mjs";
 const attachStreamMetrics = __moduleDefault12;
-import logPlaybackIdle from "./idle-metrics.mjs";
+import logPlaybackIdle from "./stream-state.mjs";
 import logPlaybackStarted from "./start-metrics.mjs";
 import __moduleDefault14 from "./cleanup.mjs";
 const cleanupPlayback = __moduleDefault14;

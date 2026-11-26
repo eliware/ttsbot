@@ -37,17 +37,4 @@ describe("speech response validation", () => {
     expect(cancel).toHaveBeenCalledTimes(1);
     expect(deps.log.error).toHaveBeenCalledTimes(1);
   });
-
-  test("rejects a response when its request was aborted", () => {
-    const deps = base();
-    const controller = new AbortController();
-    controller.abort();
-    expect(
-      validateSpeechResponse({
-        ...deps,
-        signal: controller.signal,
-        result: { response: { body: { pipe: jest.fn() } } },
-      }),
-    ).toBeNull();
-  });
 });

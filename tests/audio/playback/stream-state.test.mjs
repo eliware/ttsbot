@@ -1,5 +1,5 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import logPlaybackIdle from "../../../src/audio/playback/idle-metrics.mjs";
+import logPlaybackIdle from "../../../src/audio/playback/stream-state.mjs";
 
 describe("playback idle metrics", () => {
   test("records and logs playback idle timing and byte count", () => {

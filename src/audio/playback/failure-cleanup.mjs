@@ -1,8 +1,7 @@
-import cleanupCurrent from "../../audioLifecycle.mjs";
+import cleanupPlayback from "./cleanup.mjs";
 
 function cleanupPlaybackFailure({ current, state, responseBody }) {
-  cleanupCurrent(current, { responseBody });
-  if (state.current === current) state.current = null;
+  cleanupPlayback({ state, current, responseBody, abort: true });
 }
 
 export default cleanupPlaybackFailure;
