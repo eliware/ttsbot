@@ -1,26 +1,20 @@
-import __moduleDefault1 from "../tts/state.mjs";
-const ensureGuildState = __moduleDefault1;
 import __moduleDefault2 from "../tts/queue.mjs";
 const enqueueSpeech = __moduleDefault2;
 import createVoiceAssigner from "../tts/voice/assignment.mjs";
-import __moduleDefault4 from "../discord/message/content.mjs";
-const normalizeMessageContent = __moduleDefault4;
-import isAllowedMessageContent from "../discord/message/content-policy.mjs";
+import getEligibleMessage from "../discord/message/eligibility.mjs";
 import handleVoiceAssignmentFailure from "../discord/message/assignment-fallback.mjs";
 import __moduleDefault6 from "../discord/message/queue.mjs";
 const enqueueMessageForSpeech = __moduleDefault6;
 
 export default async function ({ log }, message) {
-  if (message.author.bot || !message.guildId) return;
+  const eligible = getEligibleMessage({ message });
+  if (!eligible) return;
   log.debug("messageCreate received", {
     guildId: message.guildId,
     channelId: message.channelId,
     messageId: message.id,
   });
-  const state = ensureGuildState(message.guildId);
-  if (!state.linkedTextChannelId || message.channelId !== state.linkedTextChannelId) return;
-  const content = normalizeMessageContent(message.content);
-  if (!isAllowedMessageContent(content)) return;
+  const { state, content } = eligible;
   const userId = message.author.id;
   await handleVoiceAssignmentFailure({
     assignVoice: createVoiceAssigner(),

@@ -34,3 +34,14 @@ test("uses a configured health host", async () => {
     port: 4321,
   });
 });
+
+test("creates and starts the default health server", async () => {
+  const health = await startConfiguredHealthServer(0, undefined, "127.0.0.1", {
+    info: jest.fn(),
+  });
+  try {
+    expect(health.server.address().port).toBeGreaterThan(0);
+  } finally {
+    await health.stop();
+  }
+});

@@ -1,3 +1,5 @@
+import recordStreamTiming from "./timing.mjs";
+
 function attachStreamMetricListeners({
   source,
   resampler,
@@ -10,8 +12,8 @@ function attachStreamMetricListeners({
   getAudioBytes,
 }) {
   source.on("data", () => {
-    if (metrics.openaiFirstByteAt != null) return;
-    metrics.openaiFirstByteAt = now();
+    const timestamp = recordStreamTiming({ metrics, stream: "source", event: "data", now });
+    if (timestamp == null) return;
     log.debug("OpenAI TTS first audio byte", {
       guildId,
       userId,
@@ -21,7 +23,7 @@ function attachStreamMetricListeners({
     });
   });
   source.on("end", () => {
-    metrics.openaiLastByteAt = now();
+    recordStreamTiming({ metrics, stream: "source", event: "end", now });
     log.debug("OpenAI TTS stream ended", {
       guildId,
       userId,
@@ -34,8 +36,8 @@ function attachStreamMetricListeners({
     });
   });
   resampler.on("data", () => {
-    if (metrics.resamplerFirstByteAt != null) return;
-    metrics.resamplerFirstByteAt = now();
+    const timestamp = recordStreamTiming({ metrics, stream: "resampler", event: "data", now });
+    if (timestamp == null) return;
     log.debug("Discord audio first PCM byte ready", {
       guildId,
       userId,
@@ -43,7 +45,7 @@ function attachStreamMetricListeners({
     });
   });
   resampler.on("end", () => {
-    metrics.resamplerLastByteAt = now();
+    recordStreamTiming({ metrics, stream: "resampler", event: "end", now });
     log.debug("Discord audio last PCM byte ready", {
       guildId,
       userId,
