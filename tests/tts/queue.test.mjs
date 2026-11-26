@@ -1,6 +1,6 @@
 import { afterEach, expect, jest, test } from "@jest/globals";
 
-const state = { queue: [], playing: false };
+const state = { queue: [], playing: false, processing: null };
 const processQueue = jest.fn(async () => {});
 const log = { debug: jest.fn(), error: jest.fn() };
 jest.unstable_mockModule("@eliware/common", () => ({ log }));
@@ -13,6 +13,7 @@ const { default: enqueueSpeech } = await import("../../src/tts/queue.mjs");
 afterEach(() => {
   state.queue = [];
   state.playing = false;
+  state.processing = null;
   processQueue.mockReset().mockResolvedValue(undefined);
   log.debug.mockClear();
   log.error.mockClear();
@@ -30,6 +31,13 @@ test("adds speech to the queue and starts idle playback", async () => {
 
 test("queues speech without starting an active guild processor", async () => {
   state.playing = true;
+  await enqueueSpeech("g", { userId: "u", text: "hello" });
+  expect(state.queue).toEqual([{ userId: "u", text: "hello" }]);
+  expect(processQueue).not.toHaveBeenCalled();
+});
+
+test("queues speech for the active processor to pick up", async () => {
+  state.processing = Promise.resolve();
   await enqueueSpeech("g", { userId: "u", text: "hello" });
   expect(state.queue).toEqual([{ userId: "u", text: "hello" }]);
   expect(processQueue).not.toHaveBeenCalled();

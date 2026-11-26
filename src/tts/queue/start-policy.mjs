@@ -1,5 +1,5 @@
 function shouldStartQueueProcessing(state) {
-  return !state.playing && !state.stopping;
+  return !state.playing && !state.stopping && !state.processing;
 }
 
 export default shouldStartQueueProcessing;
