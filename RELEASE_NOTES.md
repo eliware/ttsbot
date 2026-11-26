@@ -4,12 +4,19 @@
 
 ### Changed
 
-- Update dependencies and refresh the lockfile.
+- Update dependencies and refresh the lockfile. Require Node.js 26 or newer.
 - Use the Eliware CentOS Stream 10 Node.js 26 image for container builds.
+- Show registered slash command names in localized `/help` replies. Expand the user guide with command, event, permission, and deployment details.
+- Listen on loopback by default outside the Docker image. Validate configured health hosts and ports.
+- Refine voice assignment so users receive a least-used voice, with saved assignments included in usage counts.
 
 ### Fixed
 
-- Keep voice names and common self-harm abbreviations unchanged during text-to-voice replacement.
+- Keep voice names and common self-harm abbreviations unchanged during text-to-voice replacement. Match replacement words at Unicode-aware boundaries.
+- Limit message processing to 2,000 characters and use submitted text when replacement processing fails.
+- Keep queued messages moving after playback failures. Prevent stale queue recovery from restarting work after `/stop`.
+- Clean up playback, voice connection, and startup resources when setup or shutdown fails.
+- Prevent OpenAI TTS calls and retries from continuing after a user skips or stops playback.
 
 ## 15.1.2 — 2026-11-12
 
