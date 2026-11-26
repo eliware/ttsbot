@@ -5,6 +5,26 @@ import __moduleDefault84 from "../../src/tts/stop.mjs";
 const createStopAction = __moduleDefault84;
 
 describe("TTS queue processor", () => {
+  test("publishes the active processor before playback begins", async () => {
+    let finishPlayback;
+    let processingDuringPlayback;
+    const state = { queue: [{ text: "first" }], playing: false, processing: null };
+    const playText = jest.fn(() => {
+      processingDuringPlayback = state.processing;
+      return new Promise((resolve) => (finishPlayback = resolve));
+    });
+    const processQueue = createQueueProcessor({
+      getGuildState: () => state,
+      playText,
+      log: { debug: jest.fn(), error: jest.fn() },
+    });
+    const processing = processQueue("guild");
+    await Promise.resolve();
+    expect(processingDuringPlayback).toBe(processing);
+    finishPlayback();
+    await processing;
+  });
+
   test("plays queued jobs in order and clears the playing flag", async () => {
     const state = {
       queue: [
@@ -67,6 +87,7 @@ describe("TTS queue processor", () => {
     const first = processQueue("guild");
     const second = processQueue("guild");
     expect(second).toBe(first);
+    await Promise.resolve();
     finishPlayback();
     await first;
     expect(playText).toHaveBeenCalledTimes(1);
@@ -106,6 +127,7 @@ describe("TTS queue processor", () => {
     const log = { debug: jest.fn(), error: jest.fn() };
     const processQueue = createQueueProcessor({ getGuildState: () => state, playText, log });
     const processing = processQueue("guild");
+    await Promise.resolve();
     const stop = createStopAction({ getGuildState: () => state, log });
 
     const stopping = stop("guild");

@@ -18,7 +18,7 @@ function createStopAction({ getGuildState = ensureGuildState, log = defaultLog }
     applyQueueStopPolicy(state, { advanceGeneration: true });
     try {
       stopGuildPlayer(state);
-      await state.processing;
+      while (state.processing) await state.processing;
     } finally {
       applyQueueStopPolicy(state);
       state.stopping = false;
