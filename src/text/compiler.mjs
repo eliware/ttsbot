@@ -1,7 +1,8 @@
+import createReplacementPattern from "./pattern.mjs";
+
 function compileReplacements(entries) {
   return entries.map(({ search, replace }) => {
-    const escaped = String(search).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return { replace, regex: new RegExp(`\\b${escaped}\\b`, "gi") };
+    return { replace, regex: createReplacementPattern(search) };
   });
 }
 

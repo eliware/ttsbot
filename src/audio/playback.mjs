@@ -1,10 +1,7 @@
 import __moduleDefault20 from "./playback/factory.mjs";
 const createPlaybackDependencies = __moduleDefault20;
-import __moduleDefault21 from "./input.mjs";
-const preparePlaybackInput = __moduleDefault21;
-import __moduleDefault22 from "./request-lifecycle.mjs";
-const executeSpeechRequest = __moduleDefault22;
 import runPlayback from "./playback/run.mjs";
+import createPlaybackRequest from "./playback/request.mjs";
 
 function createPlayback(options = {}) {
   const {
@@ -23,30 +20,19 @@ function createPlayback(options = {}) {
   } = createPlaybackDependencies(options);
 
   return async function playText(guildId, text, userId, _userTag, receivedAt, state) {
-    const input = await preparePlaybackInput({
-      text,
+    const request = await createPlaybackRequest({
       state,
+      text,
       guildId,
       userId,
+      receivedAt,
+      getOpenAIClient,
+      log: logger,
+      now,
       waitForState,
       connectionStatus,
       getUserSettings,
       replaceText,
-      log: logger,
-    });
-    if (!input) return;
-    const { inputText, voice } = input;
-
-    const request = await executeSpeechRequest({
-      state,
-      client: getOpenAIClient(),
-      inputText,
-      voice,
-      receivedAt,
-      guildId,
-      userId,
-      log: logger,
-      now,
       isRetryable,
       retryDelay,
       sleep: delay,

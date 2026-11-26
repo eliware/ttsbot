@@ -1,11 +1,10 @@
 import { log, registerHandlers, registerSignals } from "@eliware/common";
 import { getVoiceConnection } from "@discordjs/voice";
+import setupProcess from "./startup/process-setup.mjs";
 import __moduleDefault68 from "./warnings/listener.mjs";
 const registerNodeWarningListener = __moduleDefault68;
 import __moduleDefault69 from "./config/required-settings.mjs";
 const hasRequiredSettings = __moduleDefault69.hasRequiredSettings;
-import __moduleDefault70 from "./config/log-level.mjs";
-const configureLogLevel = __moduleDefault70;
 import __moduleDefault71 from "./discordClient.mjs";
 const startDiscordClient = __moduleDefault71;
 import __moduleDefault72 from "./config/health/startup.mjs";
@@ -35,9 +34,7 @@ async function startMain({
     process.exitCode = code;
   },
 } = {}) {
-  configureLogLevel(logger, env.LOG_LEVEL);
-  registerWarning({ log: logger });
-  registerErrorHandlers({ events: ["uncaughtException", "unhandledRejection"], log: logger });
+  setupProcess({ logger, env, registerWarning, registerErrorHandlers });
 
   if (!validateSettings(env)) {
     logger.error(

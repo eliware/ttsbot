@@ -1,3 +1,5 @@
+import selectVoiceCandidate from "./candidate-selection.mjs";
+
 function selectLeastUsedVoice({ voices, assignments, random = Math.random }) {
   if (voices.length === 0) throw new RangeError("At least one voice is required");
   const usage = new Map(voices.map((voice) => [voice, 0]));
@@ -6,11 +8,7 @@ function selectLeastUsedVoice({ voices, assignments, random = Math.random }) {
   }
   const leastUsed = Math.min(...usage.values());
   const candidates = voices.filter((voice) => usage.get(voice) === leastUsed);
-  const index = Math.max(
-    0,
-    Math.min(candidates.length - 1, Math.floor(random() * candidates.length)),
-  );
-  return candidates[index];
+  return selectVoiceCandidate(candidates, random);
 }
 
 export default selectLeastUsedVoice;

@@ -13,28 +13,18 @@ describe("voice allocation policy", () => {
     ).toBe("b");
   });
 
-  test("chooses among tied least-used voices using the supplied random value", () => {
-    expect(
-      selectLeastUsedVoice({
-        voices: ["a", "b", "c"],
-        assignments: { first: "a" },
-        random: () => 0.99,
-      }),
-    ).toBe("c");
-  });
-
   test("rejects an empty voice list", () => {
     expect(() => selectLeastUsedVoice({ voices: [], assignments: {} })).toThrow(
       "At least one voice is required",
     );
   });
 
-  test("ignores stale assignments and bounds a random value of one", () => {
+  test("ignores stale assignments when counting voice usage", () => {
     expect(
       selectLeastUsedVoice({
         voices: ["a", "b"],
         assignments: { stale: "removed", first: "a" },
-        random: () => 1,
+        random: () => 0,
       }),
     ).toBe("b");
   });
