@@ -2,6 +2,7 @@ import __moduleDefault5 from "../../settings.mjs";
 const loadUserSettings = __moduleDefault5;
 import __moduleDefault6 from "../../text/default-replacer.mjs";
 const defaultReplaceText = __moduleDefault6;
+import preserveTextOnReplacementFailure from "../../text/fallback.mjs";
 import { log as defaultLog } from "@eliware/common";
 
 async function prepareValidatedPlaybackInput({
@@ -22,12 +23,11 @@ async function prepareValidatedPlaybackInput({
     return null;
   }
   const settings = await getUserSettings(guildId, userId);
-  let inputText = String(text);
-  try {
-    inputText = await replaceText(inputText);
-  } catch (error) {
-    log.error("Replacements error", error);
-  }
+  const inputText = await preserveTextOnReplacementFailure(
+    String(text),
+    () => replaceText(String(text)),
+    log,
+  );
   return { inputText, voice: settings.voice || "coral" };
 }
 
