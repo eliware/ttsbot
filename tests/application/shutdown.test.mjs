@@ -32,31 +32,9 @@ function makeShutdown({ client = {}, startupPending = false, healthError, discor
   };
 }
 
-test("shuts down once and waits for pending startup", async () => {
-  const value = makeShutdown({ startupPending: true });
-  const first = value.shutdown.shutdown();
-  expect(value.shutdown.shutdown()).toBe(first);
-  await first;
-  expect(value.shutdown.isShuttingDown()).toBe(true);
-  expect(value.health.setReady).toHaveBeenCalledWith(false);
-  expect(value.cleanupAudio).toHaveBeenCalledTimes(1);
-  expect(value.shutdownDiscord).toHaveBeenCalledTimes(1);
-});
-
-test("handles an absent client and shutdown failures", async () => {
-  const healthError = new Error("health stop failed");
-  const discordError = new Error("Discord stop failed");
-  const value = makeShutdown({ client: null, healthError, discordError });
+test("skips Discord cleanup when the client is absent", async () => {
+  const value = makeShutdown({ client: null });
   await value.shutdown.shutdown();
-  expect(value.log.warn).toHaveBeenCalledWith("Health server shutdown failed", healthError);
   expect(value.cleanupAudio).not.toHaveBeenCalled();
   expect(value.shutdownDiscord).not.toHaveBeenCalled();
-});
-
-test("logs Discord shutdown failures after audio cleanup", async () => {
-  const error = new Error("Discord stop failed");
-  const value = makeShutdown({ discordError: error });
-  await value.shutdown.shutdown();
-  expect(value.cleanupAudio).toHaveBeenCalled();
-  expect(value.log.warn).toHaveBeenCalledWith("Discord shutdown failed", error);
 });

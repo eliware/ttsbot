@@ -1,4 +1,5 @@
 import shouldLogBufferUnderrun from "./underrun-policy.mjs";
+import attachPlaybackListeners from "./listeners.mjs";
 import __moduleDefault11 from "../stream/errors.mjs";
 const attachAudioStreamErrorHandlers = __moduleDefault11;
 import logPlaybackIdle from "./stream-state.mjs";
@@ -27,13 +28,12 @@ function waitForPlayback({
   return new Promise((resolve, reject) => {
     let settled = false;
     let removeStreamErrorHandlers;
+    let removePlaybackListeners;
     const onIdle = () => {
       if (settled) return;
       settled = true;
       removeStreamErrorHandlers();
-      player.removeListener(AudioStatus.Idle, onIdle);
-      player.removeListener(AudioStatus.Playing, onPlaying);
-      player.removeListener(AudioStatus.Buffering, onBuffering);
+      removePlaybackListeners();
       logPlaybackIdle({
         metrics,
         getAudioBytes,
@@ -72,16 +72,18 @@ function waitForPlayback({
         log,
         onError: onStreamError,
       });
-      player.on(AudioStatus.Idle, onIdle);
-      player.on(AudioStatus.Playing, onPlaying);
-      player.on(AudioStatus.Buffering, onBuffering);
+      removePlaybackListeners = attachPlaybackListeners({
+        player,
+        AudioStatus,
+        onIdle,
+        onPlaying,
+        onBuffering,
+      });
       if (state.connection) state.connection.subscribe(player);
       player.play(resource);
     } catch (error) {
       removeStreamErrorHandlers();
-      player.removeListener(AudioStatus.Idle, onIdle);
-      player.removeListener(AudioStatus.Playing, onPlaying);
-      player.removeListener(AudioStatus.Buffering, onBuffering);
+      removePlaybackListeners?.();
       reject(error);
     }
   });

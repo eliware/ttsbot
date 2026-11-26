@@ -1,5 +1,4 @@
-import __moduleDefault15 from "../pipeline.mjs";
-const createAudioPipeline = __moduleDefault15;
+import createPlaybackPipeline from "./pipeline-builder.mjs";
 import __moduleDefault16 from "../client.mjs";
 const createOpenAIClient = __moduleDefault16;
 import __moduleDefault17 from "../../jitterBuffer.mjs";
@@ -48,7 +47,7 @@ function createPlaybackDependencies(options = {}) {
     log,
     now,
     delay,
-    buildPipeline: createAudioPipeline({
+    buildPipeline: createPlaybackPipeline({
       createBuffer,
       createResource,
       streamType,

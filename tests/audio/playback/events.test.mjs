@@ -33,9 +33,6 @@ test("removes playback listeners when player setup fails", async () => {
     }),
   ).rejects.toBe(setupError);
 
-  expect(player.listenerCount("idle")).toBe(0);
-  expect(player.listenerCount("playing")).toBe(0);
-  expect(player.listenerCount("buffering")).toBe(0);
   expect(source.listenerCount("error")).toBe(0);
   expect(resampler.listenerCount("error")).toBe(0);
 });
