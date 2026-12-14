@@ -36,6 +36,8 @@ Copy `.env.example` to `.env`. Set the required values and adjust optional value
 
 The bot exits before startup when a required value is missing. The application ID is not a secret. Keep the bot token and API key outside version control. The included `.gitignore` excludes `.env`.
 
+The bot uses the official OpenAI JavaScript SDK. It streams PCM audio from the OpenAI audio endpoint into the Discord voice connection.
+
 Set `LOG_LEVEL` to change logging output. An unsupported value keeps the default level. Debug records include channel, user, queue, request, and timing identifiers. The default level hides these records.
 
 The port parser accepts a full decimal port from `0` to `65535`. It uses `3040` when the value is invalid. Node assigns an available port when `HEALTH_PORT=0`.

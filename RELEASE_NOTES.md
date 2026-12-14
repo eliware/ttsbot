@@ -7,6 +7,7 @@
 - Apply the audited package description and keywords in package metadata and the README.
 - Update declared dependencies and refresh the lockfile.
 - Build Opus from source so its installer works with the patched tar release.
+- Use the official OpenAI JavaScript SDK for streamed text-to-speech requests.
 - Set the package and maintained specifications to version 19.0.0.
 
 ## 15.2.0 — 2026-11-26

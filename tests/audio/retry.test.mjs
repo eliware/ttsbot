@@ -18,14 +18,16 @@ test("returns the first response with the expected speech settings", async () =>
   });
   expect(result).toEqual({ response });
   expect(create).toHaveBeenCalledTimes(1);
-  expect(create).toHaveBeenCalledWith({
-    model: "tts-1",
-    input: "hello",
-    voice: "coral",
-    response_format: "pcm",
-    stream_format: "audio",
-    signal,
-  });
+  expect(create).toHaveBeenCalledWith(
+    {
+      model: "tts-1",
+      input: "hello",
+      voice: "coral",
+      response_format: "pcm",
+      stream_format: "audio",
+    },
+    { signal },
+  );
 });
 
 test("retries a rate limit and returns a later response", async () => {

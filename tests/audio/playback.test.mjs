@@ -76,6 +76,10 @@ async function completePlayback(playText, harness, text = "hello", receivedAt = 
 }
 
 describe("TTS playback", () => {
+  test("accepts omitted playback dependencies", () => {
+    expect(typeof createPlayback()).toBe("function");
+  });
+
   test("stops before requesting speech when the input is empty", async () => {
     const harness = createHarness();
     const playText = createPlayback(harness.dependencies);
@@ -100,6 +104,7 @@ describe("TTS playback", () => {
         response_format: "pcm",
         stream_format: "audio",
       }),
+      { signal: expect.any(AbortSignal) },
     );
     expect(harness.dependencies.createResource).toHaveBeenCalledWith(expect.any(FakeStream), {
       inputType: "raw",
