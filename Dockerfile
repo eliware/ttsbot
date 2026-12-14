@@ -21,7 +21,7 @@ RUN dnf install -y \
 COPY package*.json ./
 RUN chown node:node /opt/ttsbot
 USER node
-RUN npm ci --omit=dev \
+RUN npm_config_build_from_source=@discordjs/opus npm ci --omit=dev \
     && npm cache clean --force
 
 COPY --chown=node:node commands ./commands

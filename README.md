@@ -2,7 +2,7 @@
 
 ## @eliware/ttsbot [![License](https://img.shields.io/github/license/eliware/ttsbot)](https://github.com/eliware/ttsbot/blob/main/LICENSE) [![CI](https://github.com/eliware/ttsbot/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/ttsbot/actions/workflows/ci.yaml)
 
-Discord text-to-speech bot using OpenAI TTS
+Reads messages from a configured Discord text channel and speaks them in a voice channel using OpenAI text-to-speech.
 
 ## Table of Contents
 
@@ -15,7 +15,6 @@ Discord text-to-speech bot using OpenAI TTS
 - [Troubleshooting](#troubleshooting)
 - [Security](#security)
 - [Configuration](#configuration)
-- [Operations](#operations)
 - [Commands](#commands)
 - [Events](#events)
 - [Intents and permissions](#intents-and-permissions)
@@ -33,12 +32,15 @@ Use Node.js 26 or later. Create a Discord application. Request an OpenAI API key
 
 ## Setup
 
-Copy `.env.example` to `.env`. Set the required credentials. Install dependencies with `npm ci`. Run `npm start`.
+Copy `.env.example` to `.env`. Set the required credentials. Install dependencies as shown in the [user guide](docs/USER_GUIDE.md#install-and-run). Run `npm start`.
 
 ## Usage
 
 Invite the bot with the `bot` and `applications.commands` scopes. Use `/join` from a voice channel to link it to the current text channel.
 Read the [user guide](docs/USER_GUIDE.md) for setup, configuration, commands, and operation. Read [release notes](RELEASE_NOTES.md) for version history.
+
+Build a local container with `docker build -t ttsbot:local .`. Read the Docker and systemd instructions in the [user guide](docs/USER_GUIDE.md).
+The GHCR package is public. Check its manifest for supported architectures. Publication does not deploy. Record the image digest before deployment.
 
 ## Development
 
@@ -61,12 +63,6 @@ Direct Node startup listens on loopback. Docker listens inside its container. Ma
 ## Configuration
 
 Set `DISCORD_CLIENT_ID`, `DISCORD_TOKEN`, and `OPENAI_API_KEY` before startup. The [user guide](docs/USER_GUIDE.md#configure-the-bot) lists all environment variables, defaults, and valid ranges.
-
-## Operations
-
-Build the container with `docker build -t ttsbot:local .`.
-Read the [Docker instructions](docs/USER_GUIDE.md#run-with-docker) and [systemd instructions](docs/USER_GUIDE.md#run-with-systemd).
-The GHCR package is public, so anyone can pull its version tags. The workflow builds for its runner's default architecture and publishes after validation. Publication does not deploy. Record the image digest before deployment.
 
 ## Commands
 

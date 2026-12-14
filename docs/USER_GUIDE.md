@@ -46,12 +46,14 @@ Direct Node startup listens on loopback. Docker listens on all container interfa
 
 ## Install and run
 
-From a clone of this repository, install the locked dependencies and start the bot. If no prebuilt Opus binary matches your system, npm compiles it and needs Python plus a C/C++ toolchain.
+From a clone of this repository, install the locked dependencies and start the bot. npm compiles Opus from source and needs Python plus a C/C++ toolchain.
 
 ```sh
-npm ci
+npm_config_build_from_source=@discordjs/opus npm ci
 npm start
 ```
+
+In PowerShell, set `$env:npm_config_build_from_source = '@discordjs/opus'` before you run `npm ci`.
 
 The `ttsbot.mjs` entry point loads `.env`, then starts the health server and Discord client. The health server starts before the Discord connection. The readiness endpoint reports `starting` until Discord startup completes.
 

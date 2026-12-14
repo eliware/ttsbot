@@ -1,7 +1,7 @@
-version: "15.1"
+version: "19.0"
 description: Maintained behavior and operational requirements for ttsbot.
 directives:
-  - id: E-3040.0
+  - id: E-4030.0
     dos:
       - Speak messages from the linked text channel in the joined Discord voice channel.
       - Use OpenAI text-to-speech for audio output.
