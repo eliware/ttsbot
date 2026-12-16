@@ -31,7 +31,6 @@ const target = `node-v${process.versions.modules}-napi-v3-linux-${process.arch}-
 const asset = `opus-v${version}-${target}.tar.gz`;
 const checksums = {
   "opus-v0.11.0-node-v147-napi-v3-linux-x64-glibc-2.39.tar.gz": "fdf46a714fb603440815546b9b75167183542be730e1d5722810d2e2b6a9fd30",
-  "opus-v0.11.0-node-v147-napi-v3-linux-arm64-glibc-2.39.tar.gz": "e877d8c5fb6656bdff733a5eb60d7976c86a7bad009937893680908b25e08786",
 };
 if (!checksums[asset]) throw new Error(`No approved SHA-256 for ${asset}`);
 const url = `https://github.com/discordjs/opus/releases/download/v${version}/${asset}`;

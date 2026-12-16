@@ -117,7 +117,7 @@ The server returns HTTP 404 for other GET paths and HTTP 405 for other methods. 
 ## Run with Docker
 
 Docker downloads the prebuilt Opus binary from the Discord.js GitHub release. The build checks its SHA-256 digest before extraction and verifies audio encoding and decoding.
-The image supports Linux x64 and ARM64 with Node.js 26 and glibc 2.39. The build stops if the binary lacks a matching checksum.
+The image supports only Linux x64 with Node.js 26 and glibc 2.39. The build stops if the binary lacks a matching checksum.
 
 Build the image from the repository root:
 
