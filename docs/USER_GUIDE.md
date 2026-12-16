@@ -48,7 +48,7 @@ Direct Node startup listens on loopback. Docker listens on all container interfa
 
 ## Install and run
 
-From a clone of this repository, install the locked dependencies and start the bot. npm compiles Opus from source and needs Python plus a C/C++ toolchain.
+For a local Node.js installation, install Python and a C/C++ toolchain. These commands build Opus from source and start the bot.
 
 ```sh
 npm_config_build_from_source=@discordjs/opus npm ci
@@ -115,6 +115,9 @@ The HTTP server provides two unauthenticated GET endpoints:
 The server returns HTTP 404 for other GET paths and HTTP 405 for other methods. Direct Node startup listens on `127.0.0.1`. Docker listens on `0.0.0.0` inside the container. Use `127.0.0.1` as the published host address. Add network rules for wider access.
 
 ## Run with Docker
+
+Docker downloads the prebuilt Opus binary from the Discord.js GitHub release. The build checks its SHA-256 digest before extraction and verifies audio encoding and decoding.
+The image supports Linux x64 and ARM64 with Node.js 26 and glibc 2.39. The build stops if the binary lacks a matching checksum.
 
 Build the image from the repository root:
 

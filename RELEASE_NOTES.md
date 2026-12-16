@@ -6,6 +6,7 @@
 
 - Update the OpenAI JavaScript SDK to 7.75.0.
 - Refresh the dependency lockfile.
+- Docker verifies and installs the prebuilt Opus binary without a compiler. The repository no longer forces source builds through `.npmrc`.
 
 ### Security
 
