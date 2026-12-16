@@ -1,5 +1,16 @@
 # Release Notes
 
+## 19.0.1 — 2026-12-16
+
+### Changed
+
+- Update the OpenAI JavaScript SDK to 7.75.0.
+- Refresh the dependency lockfile.
+
+### Security
+
+- Use the Mapbox installer for Opus to remove `rimraf` and `glob` from production dependencies (GHSA-c6wh-w8c3-cv3g).
+
 ## 19.0.0 — 2026-12-14
 
 ### Changed
