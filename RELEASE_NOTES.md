@@ -8,6 +8,10 @@
 - Refresh the dependency lockfile.
 - Docker verifies and installs the prebuilt Opus binary for Linux x64 without a compiler. The repository no longer forces source builds through `.npmrc`.
 
+### Fixed
+
+- Include locale files in Docker images so `/help` returns translated responses.
+
 ### Security
 
 - Use the Mapbox installer for Opus to remove `rimraf` and `glob` from production dependencies (GHSA-c6wh-w8c3-cv3g).
