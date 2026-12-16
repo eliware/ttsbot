@@ -51,6 +51,7 @@ NODE
 
 COPY --chown=node:node commands ./commands
 COPY --chown=node:node events ./events
+COPY --chown=node:node locales ./locales
 COPY --chown=node:node src ./src
 COPY --chown=node:node bin ./bin
 COPY --chown=node:node replacements.json ./
