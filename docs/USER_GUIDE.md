@@ -134,6 +134,10 @@ docker run --rm --name ttsbot --env-file .env -p 127.0.0.1:3040:3040 ttsbot:loca
 
 The Docker image binds the health server to all container interfaces. Publish the port on a loopback host address to limit access. If `HEALTH_PORT` differs from `3040`, map a host port to the configured container port. For example, run `docker run --rm --name ttsbot --env-file .env -e HEALTH_PORT=9090 -p 127.0.0.1:3040:9090 ttsbot:local`. The container exposes port `3040` by default and runs as the `node` user. The image includes production dependencies and runtime files.
 
+Use a separate Discord bot token for connected tests. Do not start a second client with the production token while the production bot runs.
+
+To check that the image starts without loading credentials, run `docker run --rm --network none ttsbot:local`. The command exits with code 1 and reports missing configuration.
+
 The GHCR package is public, so anyone can pull its published images. The workflow builds on an Ubuntu GitHub runner without a platform matrix. Check the image manifest for its supported architecture. The workflow publishes a version tag that matches `package.json` after validation. Publication does not deploy the image. Record the SHA-256 image digest before deployment.
 
 ## Run with systemd

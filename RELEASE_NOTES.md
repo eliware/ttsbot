@@ -4,8 +4,8 @@
 
 ### Changed
 
-- Update Eliware dependencies and the OpenAI SDK.
-- Scope the test dependency overrides for `glob` and `minimatch`.
+- Update the OpenAI JavaScript SDK to 7.77.0 and the Eliware runtime packages to 20.1.0.
+- Update the test package and scope the `glob` and `minimatch` overrides to its dependencies.
 
 ## 19.0.1 — 2026-12-16
 
