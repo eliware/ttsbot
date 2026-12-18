@@ -1,5 +1,5 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import __moduleDefault81 from "../../src/tts/player-control.mjs";
+import __moduleDefault81 from "../../../src/tts/player/control.mjs";
 const stopGuildPlayer = __moduleDefault81;
 
 describe("guild player control", () => {

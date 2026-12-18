@@ -1,6 +1,6 @@
 import { EventEmitter } from "node:events";
 import { describe, expect, jest, test } from "@jest/globals";
-import __moduleDefault82 from "../../src/tts/player.mjs";
+import __moduleDefault82 from "../../../src/tts/player/factory.mjs";
 const createGuildAudioPlayer = __moduleDefault82;
 
 describe("guild audio player", () => {

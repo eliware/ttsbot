@@ -1,7 +1,7 @@
 import { log as defaultLog } from "@eliware/common";
 import __moduleDefault92 from "./state.mjs";
 const ensureGuildState = __moduleDefault92;
-import __moduleDefault93 from "./player-control.mjs";
+import __moduleDefault93 from "./player/control.mjs";
 const stopGuildPlayer = __moduleDefault93;
 
 function createSkipAction({ getGuildState = ensureGuildState, log = defaultLog } = {}) {

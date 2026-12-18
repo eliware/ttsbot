@@ -1,4 +1,4 @@
-import __moduleDefault94 from "../player.mjs";
+import __moduleDefault94 from "../player/factory.mjs";
 const createGuildAudioPlayer = __moduleDefault94;
 
 function createGuildState({ guildId, createPlayer = createGuildAudioPlayer }) {

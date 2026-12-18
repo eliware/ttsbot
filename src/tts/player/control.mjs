@@ -1,4 +1,4 @@
-import __moduleDefault86 from "./cancellation.mjs";
+import __moduleDefault86 from "../cancellation.mjs";
 const cancelCurrent = __moduleDefault86;
 
 function stopGuildPlayer(state) {

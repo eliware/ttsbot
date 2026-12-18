@@ -1,7 +1,7 @@
 import { log as defaultLog } from "@eliware/common";
 import __moduleDefault96 from "./state.mjs";
 const ensureGuildState = __moduleDefault96;
-import __moduleDefault97 from "./player-control.mjs";
+import __moduleDefault97 from "./player/control.mjs";
 const stopGuildPlayer = __moduleDefault97;
 import applyQueueStopPolicy from "./queue/stop-policy.mjs";
 
