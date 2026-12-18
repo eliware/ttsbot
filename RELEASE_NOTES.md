@@ -1,5 +1,12 @@
 # Release Notes
 
+## 20.1.0 — 2026-12-16
+
+### Changed
+
+- Update Eliware dependencies and the OpenAI SDK.
+- Scope the test dependency overrides for `glob` and `minimatch`.
+
 ## 19.0.1 — 2026-12-16
 
 ### Changed
