@@ -1,5 +1,12 @@
 # Release Notes
 
+## 21.0.0 — 2026-12-19
+
+### Changed
+
+- Update the Eliware runtime packages to 21.0.0.
+- Update the OpenAI JavaScript SDK to 7.79.0.
+
 ## 20.1.0 — 2026-12-16
 
 ### Changed

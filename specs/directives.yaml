@@ -1,4 +1,4 @@
-version: "20.1"
+version: "21.0"
 description: Maintained behavior and operational requirements for ttsbot.
 directives:
   - id: E-4030.0
